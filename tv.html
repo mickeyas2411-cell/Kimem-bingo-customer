@@ -1623,4 +1623,15 @@ body>div:first-child{width:min(100vw,177.7778vh)!important;height:min(100dvh,56.
 @media(max-aspect-ratio:4/3){body>div:first-child{width:100vw!important;height:56.25vw!important}}
 @media(max-height:560px){#live-main{padding:5px 10px!important;gap:4px!important}#live-main>.stats-panel{min-height:48px!important}#live-main>.bonus-row{min-height:34px!important}.number-board .board-column{grid-template-rows:20px repeat(15,minmax(0,1fr))!important;gap:2px!important}}
 </style>
+
+<style id="kimem-tv-true-fullscreen">
+/* True edge-to-edge TV viewport: do not letterbox or cap the page at 16:9. */
+html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body{display:block!important;background:#01040c!important}
+body>div:first-child{position:absolute!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+body>div:first-child>div:first-child{width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;flex:1 1 auto!important}
+#live-main{width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;flex:1 1 0!important}
+@media(min-width:700px){main{width:100%!important;max-width:none!important;margin:0!important}}
+@media(max-aspect-ratio:4/3){body>div:first-child{width:100vw!important;height:100dvh!important}}
+</style>
 </body></html>
