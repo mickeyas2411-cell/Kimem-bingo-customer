@@ -1595,4 +1595,32 @@ body>div>div:first-child>div:first-child{min-height:48px;flex-shrink:0;justify-c
 .live-stage>.number-board{grid-column:2!important;grid-row:2!important}
 </style>
 
+
+<style id="kimem-tv-layout-fix-v2">
+/* TV display layout correction: target the real DOM hierarchy without escaped-class ambiguity. */
+#kimem-cards-mount{display:none!important}
+html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden!important}
+body{display:flex!important;align-items:center!important;justify-content:center!important;background:#01040c!important}
+body>div:first-child{width:min(100vw,177.7778vh)!important;height:min(100dvh,56.25vw)!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:auto!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+#live-main{flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:clamp(6px,1vh,12px)!important;overflow:hidden!important;padding:clamp(8px,1.2vh,16px) clamp(12px,1.8vw,26px)!important}
+#live-main>.stats-panel,#live-main>.bonus-row{width:100%!important;min-width:0!important;margin:0!important}
+#live-main>.stats-panel{min-height:62px!important}
+#live-main>.bonus-row{min-height:44px!important}
+.live-layout{display:block!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+.live-layout>[class~="space-y-1.5"]{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important}
+.live-layout>[class~="space-y-1.5"]>.live-stage{display:grid!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:clamp(8px,1vw,16px)!important;padding:clamp(9px,1.1vw,16px)!important;overflow:hidden!important}
+.live-stage>.stage-top{grid-column:1/-1!important;grid-row:1!important;min-width:0!important;margin:0!important}
+.live-stage>.draw-compact{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden!important;gap:clamp(6px,.8vh,12px)!important}
+.live-stage>.number-board{grid-column:2!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;align-content:stretch!important;align-items:stretch!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;gap:clamp(3px,.45vw,7px)!important;overflow:hidden!important}
+.number-board .board-column{display:grid!important;grid-template-rows:clamp(24px,3.6vh,36px) repeat(15,minmax(0,1fr))!important;min-width:0!important;min-height:0!important;gap:clamp(2px,.35vh,5px)!important}
+.number-board .board-letter,.number-board .board-number{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:0!important;height:auto!important}
+.number-board .board-letter{font-size:clamp(14px,1.4vw,22px)!important}
+.number-board .board-number{font-size:clamp(11px,1.05vw,17px)!important;border-radius:5px!important}
+.live-stage .machine{flex:1 1 auto!important;min-height:0!important;height:auto!important}
+.live-stage .digital-side,.live-stage .last-five{flex-shrink:0!important;min-width:0!important}
+.stage-title{font-size:clamp(13px,1.2vw,19px)!important}
+.live-status{font-size:clamp(10px,.8vw,13px)!important}
+@media(max-aspect-ratio:4/3){body>div:first-child{width:100vw!important;height:56.25vw!important}}
+@media(max-height:560px){#live-main{padding:5px 10px!important;gap:4px!important}#live-main>.stats-panel{min-height:48px!important}#live-main>.bonus-row{min-height:34px!important}.number-board .board-column{grid-template-rows:20px repeat(15,minmax(0,1fr))!important;gap:2px!important}}
+</style>
 </body></html>
