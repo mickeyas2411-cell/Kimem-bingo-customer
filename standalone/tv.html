@@ -52,6 +52,8 @@ body.fullscreen{padding:18px}body.fullscreen header{padding-bottom:10px}body.ful
 const fullBtn=document.getElementById('fullBtn');
 fullBtn.addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}});
 document.addEventListener('fullscreenchange',()=>{fullBtn.textContent=document.fullscreenElement?'⛶ Exit Full Screen':'⛶ Full Screen'});
-// The live data channel will be connected when the new standalone cashier/backend is implemented.
+// Live updates from the cashier in another same-origin tab/window.
+const current=document.getElementById('current'),history=document.getElementById('history'),pattern=document.getElementById('pattern'),status=document.getElementById('status'),message=document.getElementById('message');
+QimemLive.subscribe(data=>{current.textContent=data.current??'—';pattern.textContent=data.pattern||'ገና አልተመረጠም';message.textContent=data.status==='running'?'ጨዋታው በሂደት ላይ · '+(data.message||''):data.status==='paused'?'ጨዋታው ለጊዜው ቆሟል': 'ጨዋታው እስኪጀምር በመጠባበቅ ላይ';status.textContent=data.status==='running'?'● LIVE · ከካሸር ጋር ተገናኝቷል':data.status==='paused'?'● PAUSED · ከካሸር ጋር ተገናኝቷል':'● READY · ከካሸር ጋር ተገናኝቷል';const nums=(data.recent||[]).slice(-8).reverse();history.innerHTML=Array.from({length:8},(_,i)=>'<div class="bubble '+(nums[i]===undefined?'empty':'')+'">'+(nums[i]??'—')+'</div>').join('')});
 </script>
 </body></html>
