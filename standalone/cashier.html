@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ቅመም ቢንጎ · New Cashier</title>
+<style>
+:root{color-scheme:dark;--bg:#050b18;--panel:#0d1930;--line:#263d61;--gold:#f2c568;--muted:#9aacc9;--blue:#2869d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18396c,transparent 55%),var(--bg);color:#f5f7ff;font:15px Inter,system-ui,sans-serif}
+header{height:72px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #203656;background:#071226}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe69b,#b87920);color:#281b06;font-weight:1000;font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.brand b{letter-spacing:1px}.tag{border:1px solid #39557e;padding:8px 12px;border-radius:30px;color:#bcd0ef;font-size:11px}
+main{max-width:1280px;margin:auto;padding:26px 20px 40px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:900}.top h1{font-size:clamp(25px,4vw,38px);margin:7px 0}.top p{color:var(--muted);margin:0}.status{font-size:11px;color:#a8c4ec;white-space:nowrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d5a847;margin-right:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:18px}.panel{background:linear-gradient(145deg,#10203d,#091429);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 16px 45px #0003}.panel h2{font-size:15px;margin:0 0 16px}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:130px}.field label{display:block;color:#9db1d2;font-size:11px;margin-bottom:7px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #30496e;background:#08152b;color:#fff;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.pattern{border:1px solid #2d456b;background:#09162c;color:#c8d8f2;padding:11px;border-radius:10px;text-align:left;font-size:12px;cursor:pointer}.pattern.active{border-color:#e5b54c;background:#302717;color:#ffe19a;box-shadow:0 0 0 1px #e5b54c33}.pattern small{display:block;color:#91a6c8;font-size:10px;margin-top:4px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:900;cursor:pointer}.primary{background:linear-gradient(110deg,#f6d681,#d99a32);color:#241a08}.secondary{background:#152b4c;border:1px solid #3c5d8c;color:#dce9ff}.danger{background:#3a1822;border:1px solid #793247;color:#ffc3cd}
+.big{font-size:clamp(58px,10vw,92px);font-weight:1000;text-align:center;color:var(--gold);text-shadow:0 0 28px #e9b64b55;line-height:1.15}.display{border:1px solid #29466f;border-radius:14px;background:radial-gradient(circle at 50% 30%,#183867,#071329 70%);padding:22px;text-align:center}.hint{color:#9cb0d0;font-size:12px;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#08152a;border:1px solid #203757;border-radius:11px;padding:13px}.stat small{display:block;color:#93a9cc;font-size:10px}.stat b{display:block;font-size:20px;margin-top:6px;color:#f7d58a}
+.ticket{margin-top:16px;border-top:1px solid #253b5c;padding-top:15px}.ticket h3{font-size:13px;margin:0 0 10px}.ticket-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}.chip{border:1px solid #4a6387;border-radius:8px;padding:6px 9px;color:#dce8ff;background:#102341;font-size:11px}
+.note{margin-top:15px;border:1px solid #72582b;background:#251e12;color:#e9cf91;padding:12px;border-radius:10px;font-size:11px;line-height:1.6}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}.panel{padding:16px}}@media(max-width:420px){main{padding:18px 12px}.row{gap:8px}.field{min-width:100%}.patterns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">Q</div><div><b>ቅመም ቢንጎ</b><small>INDEPENDENT GAME · CASHIER</small></div></div><span class="tag">NEW PROJECT / CASHIER</span></header>
+<main>
+<div class="top"><div><div class="eyebrow">GAME OPERATIONS</div><h1>የካሸር መቆጣጠሪያ</h1><p>ካርድ፣ የማሸነፊያ ቅርጽና የጨዋታ ጥሪ ያስተዳድሩ።</p></div><div class="status"><span class="dot"></span><span id="status">ዝግጁ</span></div></div>
+<div class="layout">
+<section class="panel">
+<h2>1 · የካርድ ብዛት እና የጨዋታ አቀማመጥ</h2>
+<div class="row"><div class="field"><label>የመጀመሪያ ካርድ ቁጥር</label><input id="start" type="number" min="1" value="1"></div><div class="field"><label>በAdmin የተፈቀደ የመጨረሻ ቁጥር</label><input id="end" type="number" min="1" value="500"></div><div class="field"><label>የካርድ ዋጋ (ብር)</label><input id="price" type="number" min="0" value="10"></div></div>
+<div class="ticket"><h3>2 · የማሸነፊያ ቅርጽ ይምረጡ</h3><div class="patterns" id="patterns">
+<button class="pattern active" data-pattern="One Line">One Line<small>አንድ መስመር</small></button><button class="pattern" data-pattern="Two Lines">Two Lines<small>ሁለት መስመር</small></button><button class="pattern" data-pattern="Three Lines">Three Lines<small>ሶስት መስመር</small></button><button class="pattern" data-pattern="Square">Square<small>ካሬ</small></button><button class="pattern" data-pattern="Triangle">Triangle<small>ሶስት ማዕዘን</small></button><button class="pattern" data-pattern="Rectangle">Rectangle<small>አራት ማዕዘን</small></button><button class="pattern" data-pattern="Small T">Small T<small>ትንሽ T</small></button><button class="pattern" data-pattern="Big T">Big T<small>ትልቅ T</small></button><button class="pattern" data-pattern="Small X">Small X<small>ትንሽ X</small></button><button class="pattern" data-pattern="Big X">Big X<small>ትልቅ X</small></button><button class="pattern" data-pattern="Big Square">Big Square<small>ትልቅ ካሬ</small></button><button class="pattern" data-pattern="3×3 Square">3×3 Square<small>3×3 ካሬ</small></button><button class="pattern" data-pattern="Full House">Full House<small>ሙሉ ዝግ</small></button>
+</div></div>
+<div class="ticket"><h3>3 · የድምፅ ምርጫ</h3><div class="row"><div class="field"><label>የቁጥር ጥሪ ድምፅ</label><select id="voice"><option value="female">ሴት ድምፅ</option><option value="male">ወንድ ድምፅ</option><option value="alternate">ተለዋዋጭ ድምፅ</option></select></div><div class="field"><label>የጥሪ ፍጥነት</label><select id="speed"><option value="1">መደበኛ</option><option value="0.85">ቀስ ብሎ</option><option value="1.15">ፈጣን</option></select></div></div></div>
+<div class="controls"><button class="btn primary" id="play">▶ PLAY · ጀምር</button><button class="btn secondary" id="pause" disabled>Ⅱ PAUSE</button><button class="btn danger" id="reset">RESET</button><button class="btn secondary" id="tv">TV DISPLAY ↗</button></div>
+</section>
+<aside class="panel">
+<h2>የክፍለ ጨዋታ መረጃ</h2><div class="display"><div class="eyebrow">CURRENT CALL</div><div class="big" id="number">READY</div><p class="hint" id="callhint">ጨዋታውን ለመጀመር PLAY ይጫኑ።</p></div>
+<div class="stats"><div class="stat"><small>የተሸጡ ካርዶች</small><b id="sold">0</b></div><div class="stat"><small>የቀሩ ካርዶች</small><b id="remaining">500</b></div><div class="stat"><small>ጠቅላላ ሽያጭ (ብር)</small><b id="sales">0</b></div><div class="stat"><small>የተመረጠ ቅርጽ</small><b id="selected">One Line</b></div></div>
+<div class="ticket"><h3>የተሸጡ ካርዶች ቁጥር</h3><div class="ticket-list" id="soldlist"><span class="hint">ገና ሽያጭ አልተመዘገበም</span></div></div>
+<div class="note">ይህ የአዲሱ ፕሮጀክት የCashier UI መጀመሪያ ነው። አሁን የቁጥጥር ስክሪኑ በአካባቢው ይሰራል፤ የካርድ ክፍያ፣ የተሸጡ ካርዶች እውነተኛ መረጃና የTV ቀጥታ ግንኙነት በተለየ backend ደረጃ ይገናኛሉ።</div>
+</aside></div></main>
+<script>
+const $=id=>document.getElementById(id);let chosen='One Line',running=false,paused=false,timer=null,call=0,sold=[];
+document.querySelectorAll('.pattern').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pattern').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.pattern;$('selected').textContent=chosen}));
+function update(){const start=Math.max(1,Number($('start').value)||1),end=Math.max(start,Number($('end').value)||start);$('remaining').textContent=Math.max(0,end-start+1-sold.length);$('sold').textContent=sold.length;$('sales').textContent=(sold.length*(Number($('price').value)||0)).toLocaleString();$('soldlist').innerHTML=sold.length?sold.map(n=>'<span class="chip">#'+n+'</span>').join(''):'<span class="hint">ገና ሽያጭ አልተመዘገበም</span>'}
+['start','end','price'].forEach(id=>$(id).addEventListener('change',update));
+function speak(n){if(!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices();let pool=voices.filter(v=>/^am/i.test(v.lang)||/ethiop|amhar/i.test(v.name));if(!pool.length)pool=voices.filter(v=>/^en/i.test(v.lang));if(!pool.length)return;let v=pool[0];if($('voice').value==='alternate')v=voices.filter(x=>x.lang===pool[0].lang)[n%Math.max(1,voices.filter(x=>x.lang===pool[0].lang).length)]||v;const u=new SpeechSynthesisUtterance(String(n));u.voice=v;u.rate=Number($('speed').value);speechSynthesis.cancel();speechSynthesis.speak(u)}
+function stop(){clearInterval(timer);timer=null;running=false;paused=false;$('play').disabled=false;$('pause').disabled=true;$('status').textContent='ቆሟል'}
+$('play').onclick=()=>{if(running)return;if(call===0){const end=Math.max(1,Number($('end').value)||1);const start=Math.max(1,Number($('start').value)||1);if(end<start){alert('የመጨረሻ ቁጥር ከመጀመሪያው ያነሰ መሆን አይችልም');return}}running=true;paused=false;$('play').disabled=true;$('pause').disabled=false;$('status').textContent='በሂደት ላይ';$('callhint').textContent='ቁጥሮች በየ5 ሰከንዱ ይጠራሉ።';timer=setInterval(()=>{if(!running||paused)return;call++;$('number').textContent=call;speak(call);if(call>=75){stop();$('callhint').textContent='የቁጥር ጥሪ ተጠናቋል'}} ,5000)};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';$('status').textContent=paused?'ቆሟል':'በሂደት ላይ';if(paused)speechSynthesis?.pause();else speechSynthesis?.resume()};
+$('reset').onclick=()=>{stop();call=0;$('number').textContent='READY';$('callhint').textContent='ጨዋታውን ለመጀመር PLAY ይጫኑ።';$('pause').textContent='Ⅱ PAUSE';speechSynthesis?.cancel()};
+$('tv').onclick=()=>window.open('./tv.html','qimemNewBingoTV');
+update();
+</script></body></html>
