@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QIMEM BINGO | TV Display</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--gold:#e8b84f;--gold2:#ffdc85;--muted:#9aacc2;--line:#23405e;--white:#f7f9fc}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#17385b 0%,#091a2e 48%,#050e1b 100%);color:var(--white);font-family:Arial,"Noto Sans Ethiopic",sans-serif}
+body{min-height:100vh;padding:clamp(14px,2.5vw,34px);display:flex;flex-direction:column;gap:clamp(12px,2vw,24px)}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 16px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:54px;height:54px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:24px;box-shadow:0 0 24px #e8b84f22}
+h1{font-size:clamp(20px,3vw,34px);margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:clamp(11px,1.3vw,15px);margin-top:5px}
+.head-right{display:flex;align-items:center;gap:12px}.status{border:1px solid #8a682d;background:#332912;color:var(--gold2);padding:9px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}button:hover{border-color:var(--gold);color:var(--gold2)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.75fr);gap:clamp(12px,2vw,24px);min-height:0}
+.card{background:linear-gradient(145deg,#102944dd,#091a2ddd);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #0004}
+.current{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(20px,4vw,48px);position:relative;overflow:hidden}
+.current:before{content:"";position:absolute;width:min(70vw,700px);aspect-ratio:1;border:1px solid #e8b84f18;border-radius:50%;box-shadow:0 0 0 35px #e8b84f08,0 0 0 75px #e8b84f05;pointer-events:none}
+.eyebrow{color:var(--gold2);letter-spacing:4px;font-size:clamp(12px,1.5vw,17px);font-weight:800}
+.ball{width:clamp(190px,31vw,390px);aspect-ratio:1;border-radius:50%;margin:clamp(18px,3vw,34px) 0;background:radial-gradient(circle at 32% 25%,#fff6d9 0,#f4cf79 13%,#d99e31 48%,#8e5b12 100%);border:9px solid #f6d991;box-shadow:0 0 0 9px #9a6a2433,0 20px 70px #0008,inset 0 -18px 28px #69420c55;display:grid;place-items:center;color:#122238;font-size:clamp(64px,12vw,150px);font-weight:1000;text-shadow:0 2px 0 #fff7}
+.wait{color:var(--muted);font-size:clamp(13px,1.7vw,19px)}
+.side{display:flex;flex-direction:column;gap:clamp(12px,2vw,20px)}
+.panel{padding:clamp(16px,2vw,24px)}.panel h2{margin:0 0 16px;color:var(--gold2);font-size:clamp(15px,1.8vw,21px)}
+.history{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.bubble{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#173553;border:1px solid #355777;color:#eaf1fa;font-size:clamp(16px,2vw,24px);font-weight:800}.bubble.empty{color:#60758d;background:#0b1c30;border-style:dashed}
+.pattern{padding:16px;border-radius:14px;background:#152e49;border:1px solid #35516c;color:#fff;font-weight:800;font-size:clamp(17px,2vw,24px);text-align:center;min-height:58px;display:grid;place-items:center}
+.footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding:0 4px;gap:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.current{min-height:52vh}.history{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){header{align-items:flex-start}.head-right{flex-direction:column;align-items:flex-end}.side{grid-template-columns:1fr}.footer{flex-direction:column;align-items:flex-start}}
+body.fullscreen{padding:18px}body.fullscreen header{padding-bottom:10px}body.fullscreen .current{min-height:70vh}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark">Q</div><div><h1>QIMEM BINGO</h1><div class="sub">LIVE GAME DISPLAY · ቅመም ቢንጎ</div></div></div>
+ <div class="head-right"><span class="status" id="status">● ከካሸር ጋር ገና አልተገናኘም</span><button id="fullBtn">⛶ Full Screen</button></div>
+</header>
+<main>
+ <section class="card current">
+  <div class="eyebrow">CURRENT CALL · የአሁኑ ጥሪ</div>
+  <div class="ball" id="current">—</div>
+  <div class="wait" id="message">ጨዋታው እስኪጀምር በመጠባበቅ ላይ</div>
+ </section>
+ <aside class="side">
+  <section class="card panel"><h2>የቅርብ ጥሪዎች · RECENT CALLS</h2><div class="history" id="history">
+   <div class="bubble empty">—</div><div class="bubble empty">—</div><div class="bubble empty">—</div><div class="bubble empty">—</div>
+   <div class="bubble empty">—</div><div class="bubble empty">—</div><div class="bubble empty">—</div><div class="bubble empty">—</div>
+  </div></section>
+  <section class="card panel"><h2>የጨዋታ አይነት · PATTERN</h2><div class="pattern" id="pattern">ገና አልተመረጠም</div></section>
+ </aside>
+</main>
+<footer class="footer"><span>QIMEM BINGO · CUSTOMER TV DISPLAY</span><span>ይህ ስክሪን ከአዲሱ ካሸር ሲስተም ጋር በቀጣይ ይገናኛል።</span></footer>
+<script>
+const fullBtn=document.getElementById('fullBtn');
+fullBtn.addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}});
+document.addEventListener('fullscreenchange',()=>{fullBtn.textContent=document.fullscreenElement?'⛶ Exit Full Screen':'⛶ Full Screen'});
+// The live data channel will be connected when the new standalone cashier/backend is implemented.
+</script>
+</body></html>
