@@ -1574,4 +1574,25 @@ body>div>div:first-child>div:first-child{min-height:48px;flex-shrink:0;justify-c
  .number-board .board-column{grid-template-rows:22px repeat(15,minmax(0,1fr))!important;gap:2px!important}
 }
 </style>
+
+<style id="kimem-tv-layout-correction">
+/* Correct the actual DOM hierarchy: one full-width live stage, with draw and board inside it. */
+#kimem-cards-mount{display:none!important}
+.live-layout{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+.live-layout>.space-y-1\\.5{
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;gap:0!important;
+}
+.live-layout>.space-y-1\\.5>.live-stage{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ grid-column:1!important;grid-row:1!important;
+}
+#live-main{display:grid!important;grid-template-rows:auto auto minmax(0,1fr)!important}
+.live-stage{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
+.live-stage>.stage-top{grid-column:1/-1!important}
+.live-stage>.draw-compact{grid-column:1!important;grid-row:2!important}
+.live-stage>.number-board{grid-column:2!important;grid-row:2!important}
+</style>
+
 </body></html>
