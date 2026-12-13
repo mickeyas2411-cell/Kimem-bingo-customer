@@ -1634,4 +1634,132 @@ body>div:first-child>div:first-child{width:100%!important;max-width:none!importa
 @media(min-width:700px){main{width:100%!important;max-width:none!important;margin:0!important}}
 @media(max-aspect-ratio:4/3){body>div:first-child{width:100vw!important;height:100dvh!important}}
 </style>
+
+<style id="kimem-tv-broadcast-redesign-2026">
+/* Broadcast layout only: existing server sync, draw state, voice, settlement and winner logic remain untouched. */
+:root{--tv-gold:#f6bd45;--tv-blue:#173d78;--tv-ink:#030b1d}
+body{background:radial-gradient(ellipse at 50% 12%,#12366f 0%,#071a3d 46%,#020817 100%)!important}
+body>div:first-child>div:first-child{display:none!important}
+#live-main{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;
+ gap:clamp(10px,1.25vh,18px)!important;padding:clamp(16px,2.1vh,28px) clamp(18px,2.65vw,52px) 0!important;
+ overflow:hidden!important;background:
+ radial-gradient(ellipse 850px 380px at 50% 0%,rgba(49,117,235,.18),transparent 72%),
+ linear-gradient(180deg,#071a43 0%,#040e27 100%)!important
+}
+.tv-broadcast-header{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,.85fr) minmax(0,1fr)!important;
+ align-items:stretch!important;gap:clamp(12px,1.2vw,22px)!important;min-height:clamp(104px,13vh,142px)!important;
+}
+.tv-metric-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(6px,.65vw,12px)!important;min-width:0!important}
+.tv-metric{
+ min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;padding:8px 5px!important;border:1.5px solid rgba(89,145,224,.55)!important;border-radius:13px!important;
+ background:linear-gradient(180deg,rgba(30,69,139,.72),rgba(9,29,72,.86))!important;
+ box-shadow:0 0 17px rgba(45,111,220,.14),inset 0 0 12px rgba(75,145,245,.08)!important;text-align:center!important
+}
+.tv-metric .stat-icon{font-size:clamp(17px,1.8vw,27px)!important;line-height:1!important}
+.tv-metric .stat-label{font-size:clamp(9px,.72vw,13px)!important;letter-spacing:.07em!important;color:#b4c9ed!important;white-space:nowrap!important}
+.tv-metric .stat-value{font-size:clamp(14px,1.22vw,23px)!important;font-weight:900!important;line-height:1.15!important;color:#fff!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+.tv-metric.tv-derash .stat-value,.tv-metric.tv-balls .stat-value{color:#ffd16a!important}
+.tv-brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;position:relative!important;text-align:center!important}
+.tv-brand-am{
+ font-family:'Noto Sans Ethiopic','Abyssinica SIL','Nyala',sans-serif!important;font-size:clamp(31px,3.3vw,58px)!important;
+ font-weight:900!important;line-height:1.15!important;white-space:nowrap!important;
+ background:linear-gradient(180deg,#fff4c3,#ffc33f 54%,#d98513)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ filter:drop-shadow(0 3px 0 #633800) drop-shadow(0 0 15px #ffbf4b55)!important
+}
+.tv-brand-en{margin-top:6px;padding:4px 20px;border:1.5px solid #e7b74e;border-radius:10px;background:linear-gradient(180deg,#34240c,#171329);color:#ffdc83;font-size:clamp(14px,1.45vw,25px);font-weight:900;letter-spacing:.14em;box-shadow:0 0 17px #eab33c36}
+.tv-right-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(6px,.65vw,12px)!important;min-width:0!important}
+.tv-bonus-metric{cursor:default!important;appearance:none!important}
+.tv-bonus-metric>div:first-child{width:auto!important;height:auto!important;background:none!important;font-size:clamp(17px,1.8vw,27px)!important}
+.tv-bonus-metric>div:last-child{min-width:0!important}
+.tv-bonus-metric>div:last-child>div:first-child{font-size:clamp(9px,.72vw,13px)!important;letter-spacing:.07em!important;color:#b4c9ed!important}
+.tv-bonus-metric>div:last-child>div:last-child{font-size:clamp(12px,1.05vw,19px)!important;font-weight:900!important;color:#fff!important;white-space:nowrap!important}
+.tv-bonus-metric.tv-jackpot{border-color:#e8b447!important;background:linear-gradient(180deg,rgba(126,82,14,.78),rgba(53,35,10,.9))!important;box-shadow:0 0 22px #eab33c2c!important}
+.tv-bonus-metric.tv-jackpot>div:last-child>div:first-child,.tv-bonus-metric.tv-jackpot>div:last-child>div:last-child{color:#ffdc83!important}
+#live-main>.stats-panel,#live-main>.bonus-row{display:none!important}
+#live-main>.live-layout{min-height:0!important;height:100%!important;width:100%!important;overflow:hidden!important}
+#live-main .live-layout>[class~="space-y-1.5"]{height:100%!important;min-height:0!important;width:100%!important}
+#live-main .live-stage{
+ display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(390px,.8fr)!important;
+ grid-template-rows:auto minmax(0,1fr)!important;gap:clamp(12px,1.25vw,22px)!important;
+ width:100%!important;height:100%!important;min-height:0!important;padding:clamp(13px,1.45vw,25px)!important;
+ border:2px solid rgba(70,137,230,.58)!important;border-radius:21px!important;
+ background:linear-gradient(160deg,rgba(11,36,83,.94),rgba(3,14,39,.97))!important;
+ box-shadow:0 0 35px rgba(35,107,225,.2),inset 0 0 32px rgba(53,124,226,.08)!important;overflow:hidden!important
+}
+#live-main .live-stage>.stage-top{grid-column:1/-1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:0 6px 8px!important;border-bottom:1px solid rgba(99,151,224,.28)!important}
+#live-main .live-stage>.draw-compact{grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:clamp(8px,1vh,16px)!important}
+#live-main .live-stage>.number-board{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(5px,.65vw,11px)!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+#live-main .number-board .board-column{display:grid!important;grid-template-rows:clamp(34px,4.2vh,48px) repeat(15,minmax(0,1fr))!important;gap:clamp(4px,.48vh,7px)!important;min-width:0!important;min-height:0!important}
+#live-main .number-board .board-letter{height:auto!important;border-radius:9px!important;font-size:clamp(19px,1.8vw,31px)!important;box-shadow:inset 0 1px 0 #ffffff66,0 3px 7px #0005!important}
+#live-main .number-board .board-number{height:auto!important;min-height:0!important;border-radius:7px!important;font-size:clamp(15px,1.42vw,25px)!important;font-weight:800!important;background:linear-gradient(180deg,#183965,#0b2042)!important;border:1px solid rgba(95,147,218,.48)!important;color:#e9f2ff!important}
+#live-main .number-board .board-number.called{background:linear-gradient(180deg,#ffdc78,#e9a725)!important;border-color:#ffecad!important;color:#392607!important;box-shadow:0 0 13px #ffbe4655!important}
+#live-main .live-stage .machine.digital-machine{
+ flex:1 1 auto!important;height:auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1.5px solid rgba(90,153,233,.55)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 50% 42%,#1b4b8d 0%,#0b2450 52%,#06142e 100%)!important;
+ box-shadow:inset 0 0 35px #020b1e,0 0 22px #1464bd30!important
+}
+#live-main .live-stage .ball-shell{width:clamp(220px,22vw,355px)!important;height:auto!important;aspect-ratio:1!important;max-width:92%!important;border-radius:50%!important}
+#live-main .live-stage #kimem-sphere{width:100%!important;height:100%!important;display:block!important}
+#live-main .live-stage .digital-side{min-height:0!important;flex-shrink:0!important}
+#live-main .live-stage .digital-side-card{padding:clamp(10px,1vw,17px)!important;border:1.5px solid rgba(89,145,224,.5)!important;border-radius:13px!important;background:linear-gradient(180deg,#102c59,#081a39)!important}
+#live-main .live-stage .digital-side-title{font-size:clamp(12px,1vw,18px)!important;font-weight:900!important;letter-spacing:.08em!important;text-align:center!important;color:#dceaff!important}
+#live-main .live-stage .last-five{display:flex!important;justify-content:center!important;gap:clamp(7px,.8vw,14px)!important;min-height:clamp(48px,5.6vw,90px)!important;align-items:center!important}
+#live-main .live-stage .history-ball{width:clamp(44px,4.6vw,78px)!important;height:clamp(44px,4.6vw,78px)!important;flex:0 1 auto!important;font-size:clamp(12px,1.05vw,18px)!important;border:2px solid #ffffff88!important;box-shadow:0 0 13px #398de455!important}
+.tv-broadcast-footer{height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,1.4vw,24px)!important;background:rgba(2,9,26,.92)!important;border-top:1px solid rgba(76,132,213,.35)!important;color:#b7c9e6!important;font-size:clamp(10px,.9vw,15px)!important;font-weight:700!important;letter-spacing:.04em!important;white-space:nowrap!important}
+.tv-broadcast-footer .tv-live{color:#ff565e!important}
+@media(max-width:1100px){
+ .tv-broadcast-header{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;gap:7px!important}
+ .tv-brand{grid-row:1!important}.tv-metric-group,.tv-right-group{min-height:66px!important}
+ #live-main{padding:8px 10px 0!important;gap:7px!important}
+ #live-main .live-stage{grid-template-columns:minmax(0,1fr) minmax(210px,.72fr)!important}
+ #live-main .number-board .board-number{font-size:clamp(11px,1.7vw,18px)!important}
+ #live-main .live-stage .ball-shell{width:clamp(130px,21vw,220px)!important}
+}
+@media(max-aspect-ratio:1/1){
+ #live-main{overflow:auto!important;grid-template-rows:auto minmax(0,1fr) auto!important}
+ #live-main .live-stage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;overflow:auto!important}
+ #live-main .live-stage>.number-board{grid-column:1!important;grid-row:2!important}
+ #live-main .live-stage>.draw-compact{grid-column:1!important;grid-row:3!important}
+}
+@media(prefers-reduced-motion:reduce){#live-main .live-stage *{animation:none!important;transition:none!important}}
+</style>
+<script id="kimem-tv-broadcast-layout-2026">
+(()=>{
+ const main=document.getElementById('live-main');
+ if(!main||main.dataset.broadcastLayout==='ready')return;
+ const stats=main.querySelector('.stats-panel');
+ const bonuses=main.querySelector('.bonus-row');
+ const live=main.querySelector('.live-layout');
+ if(!stats||!bonuses||!live)return;
+ const items=[...stats.children];
+ if(items.length<5||bonuses.children.length<3)return;
+ const header=document.createElement('section');header.className='tv-broadcast-header';
+ const left=document.createElement('div');left.className='tv-metric-group';
+ const brand=document.createElement('div');brand.className='tv-brand';
+ const am=document.createElement('div');am.className='tv-brand-am';am.textContent='ቅመም ቢንጎ';
+ const en=document.createElement('div');en.className='tv-brand-en';en.textContent='KIMEM BINGO';
+ brand.append(am,en);
+ const right=document.createElement('div');right.className='tv-right-group';
+ const order=[items[0],items[2],items[3],items[1]];
+ order.forEach((el,i)=>{el.classList.add('tv-metric');if(i===3)el.classList.add('tv-derash');left.append(el)});
+ items[4].classList.add('tv-metric','tv-balls');right.append(items[4]);
+ [...bonuses.children].forEach((el,i)=>{el.classList.add('tv-metric','tv-bonus-metric');if(i===2)el.classList.add('tv-jackpot');right.append(el)});
+ header.append(left,brand,right);
+ const footer=document.createElement('footer');footer.className='tv-broadcast-footer';
+ footer.innerHTML='<span>ቅመም ቢንጎ</span><span class="tv-live">● LIVE</span><span>•</span><span>TOTAL 75 BALLS</span><span>•</span><span>PLAY RESPONSIBLY</span>';
+ main.insertBefore(header,live);
+ main.append(footer);
+ main.dataset.broadcastLayout='ready';
+ const toggleFullscreen=()=>{
+  try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')toggleFullscreen()});
+ document.addEventListener('dblclick',toggleFullscreen);
+})();
+</script>
 </body></html>
