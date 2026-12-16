@@ -49,6 +49,12 @@ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);gap:cl
 @media(max-height:650px) and (min-width:850px){body{gap:7px;padding:8px}.topbar{gap:6px}.brand{padding:6px}.metric{padding:5px 8px;gap:2px}.board-panel,.draw-panel{padding:8px;gap:7px}.column-heading{height:33px;font-size:26px}.pattern-strip{padding:6px}.current-block{min-height:92px;padding:5px}.current-ball{width:clamp(72px,9vw,121px)}.current-ball .number{font-size:clamp(28px,4.5vw,58px)}.recent-ball{min-height:26px}}
 @media(max-width:800px) and (orientation:portrait){html,body{height:auto;min-height:100%;overflow:auto}body{display:flex;flex-direction:column;padding:9px}.topbar{display:flex;flex-wrap:wrap}.brand{flex:1}.fullscreen{order:2}.metrics{order:3;flex-basis:100%;grid-template-columns:repeat(5,minmax(0,1fr))}.metric{padding:6px 4px}.metric strong{font-size:12px}.metric small{font-size:8px}main{display:flex;flex-direction:column}.draw-panel{order:-1}.machine-stage{height:190px;flex:none}.current-block{min-height:100px}.number-board{min-height:275px}.column-heading{height:36px}.board-number{font-size:14px}.footer{white-space:normal;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* QIMEM original rotating sphere, enlarged for a TV. */
+.tv-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.sound-button{border:1px solid #4e739f;border-radius:9px;background:#112a4c;color:#bcd6f1;line-height:1.15;font:750 clamp(9px,.8vw,14px) system-ui;cursor:pointer;padding:8px;max-width:68px}.sound-button[aria-pressed="true"]{color:#a9f4cc;border-color:#5eab91}.sound-button:focus-visible{outline:2px solid #f6c56b}
+.digital-machine{--studio-tone:#1687f8;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--studio-tone) 32%,#102344) 0,#0b2140 48%,#07162c 83%)}.ball-shell{position:absolute;inset:clamp(6px,1.1vw,18px);display:grid;place-items:center;container-type:size}#kimem-sphere{display:block;width:min(98cqw,98cqh);height:auto;aspect-ratio:1;filter:drop-shadow(0 12px 18px #0008);max-width:100%;max-height:100%}
+.kimem-shuffle-label{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:1;background:#07192ee8;border:1px solid #6b96bd;color:#d0eaff;font-size:clamp(10px,1vw,17px);font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.current-block{min-height:0;flex-shrink:0;justify-content:space-between;padding:clamp(8px,1vw,18px) clamp(10px,1.3vw,24px);background:linear-gradient(140deg,#172d4a,#091a32);border-color:#466187}.current-ball{width:auto;aspect-ratio:auto;flex-direction:row;gap:.25em;border:0;border-radius:0;background:none;color:#ffdfa0;box-shadow:none;line-height:1}.current-ball::before{display:none}.current-ball .letter,.current-ball .number{font-size:clamp(21px,3vw,51px);letter-spacing:0;line-height:1.1}.current-label strong{font-size:clamp(14px,1.35vw,22px)}
+@media(max-width:800px) and (orientation:portrait){.tv-actions{order:2}.current-block{min-height:0}}
 </style></head>
 <body>
 <header class="topbar">
@@ -60,7 +66,7 @@ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);gap:cl
 <div class="metric bonus"><small>BONUS · ETB</small><strong id="bonus">—</strong></div>
 <div class="metric jackpot"><small>JACKPOT · ETB</small><strong id="jackpot">—</strong></div>
 </div>
-<button class="fullscreen" id="fullBtn" aria-label="Full Screen" title="Full Screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="tv-actions"><button class="sound-button" id="soundBtn" aria-pressed="false" title="Enable original QIMEM audio">SOUND OFF</button><button class="fullscreen" id="fullBtn" aria-label="Full Screen" title="Full Screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </header>
 <main>
 <section class="panel board-panel" aria-label="Called number board">
@@ -71,7 +77,7 @@ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);gap:cl
 </section>
 <aside class="panel draw-panel" aria-label="Lottery draw">
 <div class="draw-title"><h2>ዕጣ ማውጫ<small>BINGO DRAW</small></h2><span class="live-pill" id="status" data-state="waiting"><i></i><span id="statusText">WAITING</span></span></div>
-<div class="machine-stage"><canvas id="machineCanvas" aria-label="Animated glass bingo draw machine"></canvas></div>
+<div class="machine-stage digital-machine" id="machine"><span id="shuffle-status" class="kimem-shuffle-label" hidden>SHUFFLING</span><div class="ball-shell"><canvas id="kimem-sphere" width="160" height="160" aria-label="Original QIMEM 3D bingo draw ball"></canvas></div></div>
 <div class="current-block"><div class="current-ball" id="currentBall"><span class="letter" id="currentLetter">—</span><span class="number" id="currentNumber">—</span></div><div class="current-label">የአሁኑ ቁጥር<strong>CURRENT CALL</strong></div></div>
 <div class="message" id="message">ከካሸር ጋር እስኪገናኝ በመጠባበቅ ላይ</div>
 </aside>
@@ -91,7 +97,7 @@ for(let row=0;row<5;row++){
  board.append(column);
 }
 const recentNodes=Array.from({length:6},()=>{const el=document.createElement('span');el.className='recent-ball empty';el.textContent='—';$('recent').append(el);return el});
-let lastRound=null,lastCount=0,played=[],lastCurrent=null,machineRunning=false;
+let lastRound=null,lastCount=0,played=[],lastCurrent=null;
 function readLinkedRound(data,count){
  try{
   const root=JSON.parse(localStorage.getItem('qimem-cashier-dashboard-v1')||'null'),r=root?.round;
@@ -137,64 +143,184 @@ function renderState(data){
  $('status').dataset.state=state;$('statusText').textContent=state==='running'?'LIVE':state==='paused'?'PAUSED':state==='finished'?'FINISHED':'READY';
  $('message').textContent=state==='running'?'ጨዋታው በሂደት ላይ ነው':state==='paused'?'ጨዋታው ለጊዜው ቆሟል':state==='finished'?'ዙሩ ተጠናቋል':'ጨዋታው ለመጀመር ዝግጁ ነው';
  $('shopName').textContent=linked?.shopName||'SHOP TV DISPLAY';$('connection').textContent='Cashier connection · Same browser';
- machineRunning=state==='running';
+ applyDrawState(round,count??played.length,current,state);
 }
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fullBtn').title='Fullscreen unavailable in this browser';}}
 $('fullBtn').onclick=fullscreen;document.addEventListener('fullscreenchange',()=>{const full=Boolean(document.fullscreenElement);$('fullBtn').setAttribute('aria-label',full?'Exit Full Screen':'Full Screen');$('fullBtn').title=full?'Exit Full Screen':'Full Screen';});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')fullscreen()});
-if(window.QimemLive)window.QimemLive.subscribe(renderState);
 
-/* Decorative glass machine animation. The real announced number comes only from cashier state. */
-const canvas=$('machineCanvas'),ctx=canvas.getContext('2d'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(ctx){
- let W=0,H=0,DPR=1,previous=0,simTime=0;
- const colors=[['#77c6ff','#2a75bc','#0b366d'],['#ffe1a0','#f4b64e','#95571d'],['#9be4cb','#2fa78c','#125746'],['#f9b0bc','#d76280','#73324f'],['#c9b7ff','#9c75d7','#53448f']];
- const balls=Array.from({length:17},(_,i)=>({x:Math.sin(i*2.399)*(.43+(i%3)*.09),y:.16+(i%5)*.12,vx:Math.cos(i*1.9)*(.45+(i%4)*.11),vy:Math.sin(i*1.6)*.65,color:colors[i%colors.length],r:.09+(i%3)*.012}));
- function resize(){const rect=canvas.getBoundingClientRect();W=Math.max(1,rect.width);H=Math.max(1,rect.height);DPR=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);}
- resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
- function ellipse(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();}
- function ballPaint(x,y,r,color){
-  const g=ctx.createRadialGradient(x-r*.4,y-r*.48,r*.06,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.19,color[0]);g.addColorStop(.54,color[1]);g.addColorStop(1,color[2]);
-  ellipse(x+r*.10,y+r*.18,r*1.03,r*1.03,'#01091475');ellipse(x,y,r,r,g);
-  ellipse(x-r*.29,y-r*.35,r*.28,r*.14,'#ffffffb5');
-  ctx.beginPath();ctx.arc(x,y,r*.78,.25*Math.PI,1.25*Math.PI);ctx.strokeStyle='#ffffff36';ctx.lineWidth=Math.max(1,r*.09);ctx.stroke();
- }
- function simulate(dt){
-  for(const b of balls){b.vy+=dt*.45;b.vx+=Math.sin(simTime*2.4+b.r*72)*dt*.17;b.vy-=Math.cos(simTime*1.8+b.x*2)*dt*.22;
-   b.x+=b.vx*dt;b.y+=b.vy*dt;const dist=Math.hypot(b.x,b.y),limit=.82-b.r;
-   if(dist>limit){const nx=b.x/dist,ny=b.y/dist;b.x=nx*limit;b.y=ny*limit;const dot=b.vx*nx+b.vy*ny;if(dot>0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;}b.vy-=ny*.09;b.vx-=nx*.03;}
-   const speed=Math.hypot(b.vx,b.vy);if(speed>1.5){b.vx*=1.5/speed;b.vy*=1.5/speed;}else if(speed<.2){b.vy-=.15;}
-  }
-  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){let a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=a.r+b.r;if(dist>0&&dist<min){const nx=dx/dist,ny=dy/dist,push=(min-dist)*.5;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){a.vx+=rel*nx;a.vy+=rel*ny;b.vx-=rel*nx;b.vy-=rel*ny;}}}
- }
- function paint(time){
-  if(!W||!H){requestAnimationFrame(paint);return}
-  const dt=Math.min(.035,Math.max(0,(time-previous)/1000||0));previous=time;
-  if(machineRunning&&!reduced){simTime+=dt;simulate(dt)}
-  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
-  const cx=W/2,R=Math.max(14,Math.min(W*.34,H*.365)),cy=H*.43,baseY=cy+R*.89;
-  const shadow=ctx.createRadialGradient(cx,baseY+R*.29,0,cx,baseY+R*.29,R*1.24);shadow.addColorStop(0,'#020713a8');shadow.addColorStop(1,'#02071300');ellipse(cx,baseY+R*.29,R*1.4,R*.24,shadow);
-  let metal=ctx.createLinearGradient(cx-R,0,cx+R,0);metal.addColorStop(0,'#6d491c');metal.addColorStop(.18,'#d5a655');metal.addColorStop(.34,'#fff0b4');metal.addColorStop(.55,'#95703b');metal.addColorStop(.78,'#e8c37c');metal.addColorStop(1,'#654316');
-  const pedestal=ctx.createLinearGradient(0,baseY,0,baseY+R*.48);pedestal.addColorStop(0,'#456584');pedestal.addColorStop(.33,'#183a60');pedestal.addColorStop(.7,'#071831');pedestal.addColorStop(1,'#223c55');
-  ctx.beginPath();ctx.moveTo(cx-R*.5,baseY-R*.08);ctx.lineTo(cx-R*.72,baseY+R*.36);ctx.quadraticCurveTo(cx,baseY+R*.47,cx+R*.72,baseY+R*.36);ctx.lineTo(cx+R*.5,baseY-R*.08);ctx.closePath();ctx.fillStyle=pedestal;ctx.fill();ctx.strokeStyle='#b0c8d663';ctx.lineWidth=1.2;ctx.stroke();
-  ellipse(cx,baseY+R*.36,R*.74,R*.095,metal);ellipse(cx,baseY+R*.3,R*.58,R*.045,'#e7bf6f');ellipse(cx,baseY-R*.005,R*.66,R*.13,metal);
-  let glass=ctx.createRadialGradient(cx-R*.35,cy-R*.42,R*.02,cx,cy,R);glass.addColorStop(0,'#d5edff42');glass.addColorStop(.52,'#76bcfa20');glass.addColorStop(.84,'#398bc13d');glass.addColorStop(1,'#a0d9f879');ellipse(cx,cy,R,R,glass);
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R*.91,0,Math.PI*2);ctx.clip();
-  let depth=ctx.createRadialGradient(cx,cy,0,cx,cy,R);depth.addColorStop(0,'#10264d00');depth.addColorStop(1,'#020c22a0');ellipse(cx,cy,R,R,depth);
-  const ordered=balls.slice().sort((a,b)=>a.y-b.y);
-  for(const b of ordered)ballPaint(cx+b.x*R,cy+b.y*R,R*b.r,b.color);
-  ctx.restore();
-  ctx.lineWidth=Math.max(2,R*.045);ctx.beginPath();ctx.arc(cx,cy,R*.981,0,Math.PI*2);ctx.strokeStyle=metal;ctx.stroke();
-  ctx.lineWidth=Math.max(1,R*.014);ctx.beginPath();ctx.arc(cx,cy,R*.94,0,Math.PI*2);ctx.strokeStyle='#d6f3ff81';ctx.stroke();
-  ctx.lineWidth=Math.max(2,R*.035);ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,R*.86,Math.PI*1.12,Math.PI*1.58);ctx.strokeStyle='#ffffff91';ctx.stroke();
-  ctx.lineWidth=Math.max(1,R*.016);ctx.beginPath();ctx.arc(cx,cy,R*.82,Math.PI*1.18,Math.PI*1.43);ctx.strokeStyle='#e8f8ffb3';ctx.stroke();
-  ctx.beginPath();ctx.arc(cx,cy,R*.86,Math.PI*.07,Math.PI*.35);ctx.strokeStyle='#d5edff48';ctx.lineWidth=Math.max(1,R*.018);ctx.stroke();
-  let reflection=ctx.createRadialGradient(cx-R*.35,cy-R*.45,0,cx-R*.35,cy-R*.45,R*.7);reflection.addColorStop(0,'#d5f0ff22');reflection.addColorStop(1,'#d5f0ff00');ellipse(cx,cy,R*.89,R*.89,reflection);
-  // Metal cap and mixing tube
-  ellipse(cx,cy-R*.96,R*.24,R*.065,metal);ctx.fillStyle=metal;ctx.fillRect(cx-R*.09,cy-R*1.07,R*.18,R*.1);ellipse(cx,cy-R*1.07,R*.1,R*.035,metal);
-  ctx.font='800 '+Math.max(8,R*.085)+'px system-ui, sans-serif';ctx.textAlign='center';ctx.fillStyle='#f6d58d';ctx.fillText('QIMEM',cx,baseY+R*.22);
-  requestAnimationFrame(paint);
- }
- requestAnimationFrame(paint);
+/* Original QIMEM sphere renderer and voice recordings, driven by cashier calls only. */
+const colors=['#1687f8','#e64655','#18ad78','#9a57e8','#e6a529'];
+const lights=['#9ed4ff','#ffaaa2','#a0f9d4','#e0b7ff','#ffe49d'];
+const tone=n=>Math.floor((n-1)/15);
+const sphereCanvas=$('kimem-sphere'),sphereCtx=sphereCanvas.getContext('2d');
+const SZ=160,CTR=80,RAD=72,TAU=Math.PI*2;
+const clamp3=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth3=t=>t*t*(3-2*t);
+const ease3=t=>1-Math.pow(1-t,4);
+const lerp3=(a,b,t)=>a+(b-a)*t;
+const rgb3=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const sphereImage=sphereCtx.createImageData(SZ,SZ),sphereData=sphereImage.data;
+const spherePoints=[];
+for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){
+ const xx=(x-CTR)/RAD,yy=(CTR-y)/RAD,q=xx*xx+yy*yy;
+ if(q<=1)spherePoints.push({i:(y*SZ+x)*4,x:xx,y:yy,z:Math.sqrt(1-q)});
 }
+function sphereBadge(n){
+ const c=document.createElement('canvas');c.width=c.height=192;
+ const g=c.getContext('2d');
+ const gr=g.createRadialGradient(63,48,0,96,96,94);
+ gr.addColorStop(0,'#fff');gr.addColorStop(.65,'#f8fbff');gr.addColorStop(1,'#bacbdf');
+ g.fillStyle=gr;g.beginPath();g.arc(96,96,92,0,TAU);g.fill();
+ g.strokeStyle='#dce6f2';g.lineWidth=3;g.stroke();
+ g.fillStyle='#173355';g.textAlign='center';g.textBaseline='middle';
+ g.font='900 47px Arial';g.fillText(n?'BINGO'[tone(n)]:'B',96,68);
+ g.font='900 77px Arial';g.fillText(n?String(n).padStart(2,'0'):'--',96,125);
+ return g.getImageData(0,0,192,192).data;
+}
+const badgeCache=new Map();
+function getBadge(n){if(!badgeCache.has(n))badgeCache.set(n,sphereBadge(n));return badgeCache.get(n)}
+let spherePhase='idle',sphereStart=0,sphereAngle=0,spherePitch=0;
+let sphereFromAngle=0,sphereFromPitch=0,sphereCurrent=0,spherePending=0;
+let sphereSamples=[],sphereSampleIndex=0,sphereLastSwap=0,sphereReveal=null;
+function sphereRender(now){
+ const rev=sphereReveal;
+ const p=rev?clamp3((now-rev.start)/(spherePhase==='server-reveal'?1050:1100),0,1):0;
+ const blend=rev?smooth3(clamp3((p-.24)/.76,0,1)):0;
+ const from=rev?rev.from:(sphereCurrent||1),to=rev?rev.to:from;
+ const baseA=rgb3(colors[tone(from)]),baseB=rgb3(colors[tone(to)]);
+ const lightA=rgb3(lights[tone(from)]),lightB=rgb3(lights[tone(to)]);
+ const base=baseA.map((v,i)=>lerp3(v,baseB[i],blend));
+ const light=lightA.map((v,i)=>lerp3(v,lightB[i],blend));
+ let oldBadge=getBadge(sphereCurrent);
+ if(spherePhase==='shuffle'&&sphereSamples.length)oldBadge=getBadge(sphereSamples[sphereSampleIndex]);
+ if(rev)oldBadge=getBadge(rev.fromNumber);
+ const newBadge=rev?getBadge(rev.to):null;
+ const ca=Math.cos(sphereAngle),sa=Math.sin(sphereAngle);
+ const cp=Math.cos(spherePitch),sp=Math.sin(spherePitch);
+ sphereData.fill(0);
+ for(const pt of spherePoints){
+  const xx=pt.x*ca-pt.z*sa,zz=pt.x*sa+pt.z*ca;
+  const yy=pt.y*cp+zz*sp,z=-pt.y*sp+zz*cp;
+  let rr,gg,bb;
+  if(z>0&&xx*xx+yy*yy<.4356){
+   const u=clamp3(Math.floor((xx/.66*.5+.5)*191),0,191);
+   const v=clamp3(Math.floor((.5-yy/.66*.5)*191),0,191);
+   const bi=(v*192+u)*4;
+   rr=oldBadge[bi];gg=oldBadge[bi+1];bb=oldBadge[bi+2];
+   if(newBadge){rr=lerp3(rr,newBadge[bi],blend);gg=lerp3(gg,newBadge[bi+1],blend);bb=lerp3(bb,newBadge[bi+2],blend)}
+  }else{
+   const wave=.94+.035*Math.sin(xx*12+yy*6);
+   rr=base[0]*wave;gg=base[1]*wave;bb=base[2]*wave;
+  }
+  const diffuse=Math.max(0,pt.x*(-.44)+pt.y*.62+pt.z*.65);
+  const lighting=.35+diffuse*.69,rim=Math.pow(1-pt.z,2)*.32;
+  const shine=Math.pow(Math.max(0,pt.x*(-.42)+pt.y*.72+pt.z*.55),20)*.9;
+  const i=pt.i;
+  sphereData[i]=clamp3(rr*lighting+light[0]*shine-rim*48,0,255);
+  sphereData[i+1]=clamp3(gg*lighting+light[1]*shine-rim*48,0,255);
+  sphereData[i+2]=clamp3(bb*lighting+light[2]*shine-rim*48,0,255);
+  sphereData[i+3]=255;
+ }
+ sphereCtx.clearRect(0,0,SZ,SZ);
+ sphereCtx.putImageData(sphereImage,0,0);
+ sphereCtx.save();sphereCtx.beginPath();sphereCtx.arc(CTR,CTR,RAD,0,TAU);sphereCtx.clip();
+ const gloss=sphereCtx.createRadialGradient(56,44,0,62,51,44);
+ gloss.addColorStop(0,'#ffffff5c');gloss.addColorStop(.35,'#ffffff1a');gloss.addColorStop(1,'#ffffff00');
+ sphereCtx.fillStyle=gloss;sphereCtx.fillRect(0,0,SZ,SZ);sphereCtx.restore();
+ sphereCtx.beginPath();sphereCtx.arc(CTR,CTR,RAD-.5,0,TAU);
+ sphereCtx.strokeStyle='#ffffff60';sphereCtx.lineWidth=1.2;sphereCtx.stroke();
+ if(spherePhase==='waiting'||spherePhase==='idle'||(spherePhase==='reveal'&&sphereReveal&&now-sphereReveal.start>780)){
+  const n=spherePhase==='reveal'?spherePending:sphereCurrent,fr=RAD*.66;
+  const grad=sphereCtx.createRadialGradient(CTR-fr*.35,CTR-fr*.45,2,CTR,CTR,fr);
+  grad.addColorStop(0,'#fff');grad.addColorStop(.68,'#f8fbff');grad.addColorStop(1,'#bfcee0');
+  sphereCtx.beginPath();sphereCtx.arc(CTR,CTR,fr,0,TAU);
+  sphereCtx.globalAlpha=spherePhase==='reveal'?smooth3(clamp3((now-sphereReveal.start-780)/320,0,1)):1;
+  sphereCtx.fillStyle=grad;sphereCtx.fill();sphereCtx.strokeStyle='#dce6f2';sphereCtx.lineWidth=1.3;sphereCtx.stroke();
+  sphereCtx.fillStyle='#173355';sphereCtx.textAlign='center';sphereCtx.textBaseline='middle';
+  sphereCtx.font='900 '+Math.round(RAD*.35)+'px Arial';sphereCtx.fillText(n?letter(n):'B',CTR,CTR-fr*.32);
+  sphereCtx.font='900 '+Math.round(RAD*.56)+'px Arial';sphereCtx.fillText(n?String(n).padStart(2,'0'):'--',CTR,CTR+fr*.31);
+  sphereCtx.globalAlpha=1;
+ }
+
+}
+function initMachine(){sphereRender(performance.now())}
+
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const audioKey='qimem-shop-tv-audio-v1',audioOwner=String(Date.now())+'-'+Math.random().toString(36).slice(2);
+const voicePlayer=new Audio(),shufflePlayer=new Audio(new URL('./audio/kimem-shuffle-selected-2.ogg',location.href).href);
+voicePlayer.preload='auto';voicePlayer.playbackRate=1.1;shufflePlayer.preload='auto';shufflePlayer.volume=.72;
+let soundEnabled=false,soundStarting=false,voiceBusy=false,voiceQueue=[],voiceGeneration=0;
+function ownLease(){try{const lease=JSON.parse(localStorage.getItem(audioKey)||'null');return lease?.owner===audioOwner}catch(e){return false}}
+function renewLease(){if(soundEnabled)try{localStorage.setItem(audioKey,JSON.stringify({owner:audioOwner,expiresAt:Date.now()+15000}));}catch(e){}}
+function releaseLease(){try{if(ownLease())localStorage.removeItem(audioKey);}catch(e){}}
+function stopShuffle(){shufflePlayer.pause();}
+function clearVoice(){voiceGeneration++;voiceQueue=[];voiceBusy=false;voicePlayer.pause();}
+function showSound(){const b=$('soundBtn');b.textContent=soundEnabled?'SOUND ON':'SOUND OFF';b.setAttribute('aria-pressed',String(soundEnabled));}
+function disableSound(){soundEnabled=false;clearVoice();stopShuffle();releaseLease();showSound();}
+function audioFailed(){disableSound();$('soundBtn').title='Audio could not play. Click to enable again.';}
+function startShuffleSound(){if(!soundEnabled)return;try{shufflePlayer.currentTime=0;shufflePlayer.play().catch(audioFailed)}catch(e){audioFailed()}}
+function voiceNext(){
+ if(!soundEnabled||voiceBusy||!voiceQueue.length)return;
+ const n=voiceQueue.shift(),generation=++voiceGeneration;voiceBusy=true;
+ try{voicePlayer.src=new URL('./audio/kimem-ball-'+n+'.mp3',location.href).href;voicePlayer.playbackRate=1.1;voicePlayer.play().catch(()=>{if(generation===voiceGeneration)audioFailed()});}catch(e){audioFailed()}
+}
+voicePlayer.addEventListener('ended',()=>{voiceBusy=false;voiceNext()});
+voicePlayer.addEventListener('error',()=>{if(voiceBusy)audioFailed()});
+function announce(n){if(soundEnabled&&isBall(n)){voiceQueue.push(n);voiceNext()}}
+$('soundBtn').onclick=async()=>{
+ if(soundStarting)return;if(soundEnabled){disableSound();return;}
+ soundStarting=true;const b=$('soundBtn');b.textContent='WAIT…';b.disabled=true;
+ // Unlock both original recordings with a genuine user gesture.
+ const prime=p=>{p.muted=true;return p.play()};
+ voicePlayer.src=new URL('./audio/kimem-ball-1.mp3',location.href).href;
+ try{await Promise.all([prime(voicePlayer),prime(shufflePlayer)]);voicePlayer.pause();shufflePlayer.pause();voicePlayer.currentTime=0;shufflePlayer.currentTime=0;soundEnabled=true;renewLease();b.title='Mute original QIMEM audio';}
+ catch(e){voicePlayer.pause();shufflePlayer.pause();audioFailed();}
+ finally{voicePlayer.muted=false;shufflePlayer.muted=false;soundStarting=false;b.disabled=false;showSound();}
+ if(soundEnabled&&spherePhase==='shuffle'&&performance.now()-sphereStart<4000)startShuffleSound();
+};
+setInterval(()=>{if(soundEnabled)renewLease()},4000);
+window.addEventListener('storage',e=>{if(e.key===audioKey&&soundEnabled&&!ownLease())disableSound()});
+window.addEventListener('pagehide',releaseLease);
+let stateRound=null,stateCount=0,stateStatus='waiting',animationFrame=0,lastFrame=0;
+function setStudio(n){$('machine').style.setProperty('--studio-tone',colors[tone(n||1)]);}
+function hideShuffle(){stopShuffle();$('shuffle-status').hidden=true;$('machine').classList.remove('kimem-shuffling');}
+function settle(n){hideShuffle();sphereCurrent=n||0;spherePending=0;sphereReveal=null;spherePhase='idle';sphereAngle=0;spherePitch=0;setStudio(sphereCurrent);sphereRender(performance.now());}
+function tick(now){
+ animationFrame=0;
+ if(spherePhase==='server-reveal'){
+  const t=clamp3((now-sphereStart)/1050,0,1),e=t<.85?t:.85+.15*(1-Math.pow(1-(t-.85)/.15,2));
+  if(t>=1){settle(spherePending);return;}
+  sphereAngle=sphereFromAngle+(Math.PI*4.5)*e;spherePitch=sphereFromPitch*(1-e)+Math.sin(t*TAU)*.15*(1-t);
+ }else if(spherePhase==='shuffle'){
+  const t=now-sphereStart;
+  if(t>=4000){settle(sphereCurrent);return;}
+  sphereAngle=t*.047;spherePitch=Math.sin(t*.019)*.65+Math.cos(t*.012)*.25;
+  if(t-sphereLastSwap>105&&sphereSamples.length){sphereSampleIndex=(sphereSampleIndex+1)%sphereSamples.length;sphereLastSwap=t;}
+ }else return;
+ if(now-lastFrame>=30&&!reduced){sphereRender(now);lastFrame=now}
+ animationFrame=requestAnimationFrame(tick);
+}
+function wake(){if(!animationFrame)animationFrame=requestAnimationFrame(tick)}
+function beginShuffle(){
+ spherePhase='shuffle';sphereStart=performance.now();sphereLastSwap=0;sphereSampleIndex=0;
+ // These are visual samples only; never added to the real called-number board.
+ sphereSamples=Array.from({length:75},(_,i)=>(i*23)%75+1);$('shuffle-status').hidden=false;$('machine').classList.add('kimem-shuffling');startShuffleSound();wake();
+}
+function reveal(n){
+ hideShuffle();if(reduced){settle(n);announce(n);return;}
+ if(spherePhase==='server-reveal')sphereCurrent=spherePending;
+ spherePending=n;spherePhase='server-reveal';sphereStart=performance.now();sphereFromAngle=sphereAngle;sphereFromPitch=spherePitch;
+ sphereReveal={from:sphereCurrent||1,fromNumber:sphereCurrent,to:n,start:sphereStart};setStudio(n);announce(n);wake();
+}
+function applyDrawState(round,count,current,status){
+ const changedRound=stateRound!==round||count<stateCount,first=stateRound===null,newCall=!changedRound&&count>stateCount&&isBall(current);
+ if(changedRound){clearVoice();settle(current);if(!first&&count===0&&status==='running')beginShuffle();else if(first&&count===0&&status==='running')beginShuffle();}
+ else if(newCall){reveal(current);}
+ else if(status==='running'&&stateStatus!=='running'&&count===0){beginShuffle();}
+ else if(status!=='running'&&spherePhase==='shuffle'){settle(current);}
+ stateRound=round;stateCount=count;stateStatus=status;
+}
+initMachine();
+if(window.QimemLive)window.QimemLive.subscribe(renderState);
 </script></body></html>

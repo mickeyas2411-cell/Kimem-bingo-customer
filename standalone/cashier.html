@@ -260,6 +260,8 @@ $('applyPatterns').onclick=()=>{
 $('voice').addEventListener('change',()=>{const voice=$('voice').value;if(['female','male','alternate'].includes(voice)&&setRound({voice}))renderControls();});
 $('speed').addEventListener('change',()=>{const speed=Number($('speed').value);if([0.85,1,1.15].includes(speed)&&setRound({speed})){renderControls();schedule();}});
 function speak(n){
+ // The linked TV uses the original QIMEM recordings. Prevent duplicate announcements.
+ try{const audio=JSON.parse(localStorage.getItem('qimem-shop-tv-audio-v1')||'null');if(audio&&Number.isFinite(audio.expiresAt)&&audio.expiresAt>Date.now())return;}catch(e){}
  if(!('speechSynthesis'in window))return;const voices=window.speechSynthesis.getVoices();
  let pool=voices.filter(v=>/^am/i.test(v.lang)||/ethiop|amhar/i.test(v.name));if(!pool.length)pool=voices.filter(v=>/^en/i.test(v.lang));if(!pool.length)return;
  const gender=model.round.voice;let candidates=pool;
@@ -298,7 +300,7 @@ $('play').onclick=()=>{
   let order;try{order=shuffle()}catch(e){message('የዕጣ መምረጫው አልተጀመረም።','error');return}
   if(!setRound({status:'running',order,call:0,startedAt:Date.now()}))return;
  }else if(!setRound({status:'running'}))return;
- refreshAll();syncTV();message('ጨዋታው በሂደት ላይ ነው፤ ሽያጭ ተቆልፏል።');schedule(r.status==='ready'?800:undefined);
+ refreshAll();syncTV();message('ጨዋታው በሂደት ላይ ነው፤ ሽያጭ ተቆልፏል።');schedule(r.status==='ready'?4000:undefined);
 };
 $('pause').onclick=()=>{if(model.round.status==='running'&&setRound({status:'paused'})){clearTimeout(timer);timer=null;window.speechSynthesis?.cancel();renderControls();syncTV();}};
 $('nextBall').onclick=()=>{if(model.round.mode==='manual'&&model.round.status==='running')draw()};
