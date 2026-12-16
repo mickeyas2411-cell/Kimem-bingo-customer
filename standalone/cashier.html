@@ -17,41 +17,227 @@ main{max-width:1280px;margin:auto;padding:26px 20px 40px}.top{display:flex;justi
 .ticket{margin-top:16px;border-top:1px solid #253b5c;padding-top:15px}.ticket h3{font-size:13px;margin:0 0 10px}.ticket-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}.chip{border:1px solid #4a6387;border-radius:8px;padding:6px 9px;color:#dce8ff;background:#102341;font-size:11px}
 .note{margin-top:15px;border:1px solid #72582b;background:#251e12;color:#e9cf91;padding:12px;border-radius:10px;font-size:11px;line-height:1.6}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}.panel{padding:16px}}@media(max-width:420px){main{padding:18px 12px}.row{gap:8px}.field{min-width:100%}.patterns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Cashier workspace — desktop viewport, existing game controls retained */
+:root{--bg:#060c1c;--panel:#0b1830;--line:#253d61;--gold:#f3c36b;--muted:#9eafcd;--blue:#397be4}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 20% -25%,#1a3d76 0,transparent 55%),var(--bg);font-size:14px}
+header{height:70px;flex:0 0 70px;padding:0 26px;background:#09152a;gap:20px}
+.brand{min-width:180px}.brand small{letter-spacing:1px}.logo{border-radius:12px;width:43px;height:43px}
+.head-actions{display:flex;gap:10px;align-items:center}.clock{display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#cddbf2;font-variant-numeric:tabular-nums}.clock small{color:var(--muted);font-size:10px}
+.nav{display:flex;gap:6px;background:#061020;padding:5px;border:1px solid #243a5c;border-radius:12px}
+.nav button{background:none;color:#c1cfe4;border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}.nav button.active{background:#193967;color:#f9d27f;box-shadow:0 2px 8px #0003}
+.nav button:focus-visible,.btn:focus-visible,.pattern:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{width:100%;max-width:1600px;flex:1;min-height:0;margin:0 auto;display:flex;flex-direction:column;padding:22px 26px;overflow:hidden}
+[hidden]{display:none!important}.view{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.view-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}.view-title h1{font-size:clamp(23px,2.4vw,33px);margin:0 0 4px;letter-spacing:-.5px}.view-title p{margin:0;color:var(--muted);font-size:12px}
+.state-chip{display:flex;align-items:center;gap:8px;border:1px solid #354b70;border-radius:9px;padding:9px 11px;font-size:12px;color:#e0eafa;white-space:nowrap}.state-chip .dot{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;flex-shrink:0}
+.metric{min-width:0;background:linear-gradient(135deg,#142748,#0b1931);border:1px solid #274264;border-radius:13px;padding:13px 12px;min-height:109px;box-shadow:0 7px 25px #0002}
+.metric-label{font-size:11px;color:#aebed9;line-height:1.4;min-height:30px}.metric-value{font-size:clamp(17px,2.1vw,29px);font-weight:850;color:#f5d28d;display:block;letter-spacing:-.6px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric-detail{color:#8d9ebc;font-size:10px;display:block;margin-top:6px}
+.dashboard-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;flex:1;min-height:0}
+.dashboard-grid .panel{display:flex;flex-direction:column;min-height:0;padding:17px 18px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.panel-title h2{margin:0;font-size:15px}.panel-title small{font-size:11px;color:var(--muted)}
+.round-summary{display:flex;gap:15px;align-items:center;flex:1;min-height:0}
+.current-call{min-width:126px;flex:0 0 34%;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:13px;background:radial-gradient(circle at 50% 35%,#234777,#0a182f 80%);border:1px solid #32507d;gap:5px;text-align:center;padding:10px}.current-call span{font-size:10px;color:#a9bddb}.current-call strong{font-size:clamp(26px,4vw,56px);font-weight:900;color:var(--gold);line-height:1.1}
+.round-meta{flex:1;min-width:0}.kv{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #223854;font-size:12px}.kv span{color:var(--muted)}.kv b{font-size:13px;text-align:right;overflow-wrap:anywhere}.progress{height:6px;border-radius:10px;background:#223b5a;margin:12px 0 2px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#be8b35,#ffdc83);transition:width .2s}
+.panel-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.panel-actions .btn{flex:1;min-width:110px;padding:10px;font-size:12px}
+.transactions{flex:1;min-height:0;display:flex;flex-direction:column}.transactions table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.transactions th{font-size:11px;font-weight:600;color:var(--muted);padding:8px 5px;border-bottom:1px solid #294160}.transactions td{padding:9px 5px;border-bottom:1px solid #213752;font-variant-numeric:tabular-nums}.transactions td:last-child,.transactions th:last-child{text-align:right}.transactions .empty{color:var(--muted);text-align:center;padding:24px 6px}
+.local-note{margin:12px 0 0;color:#aebed8;font-size:11px;line-height:1.4}
+.operations-title{margin-bottom:0}.operation-layout{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.operation-layout>.panel{padding:15px;min-height:0;display:flex;flex-direction:column}
+.operation-layout .ticket{margin-top:11px;padding-top:11px}.operation-layout .ticket h3{margin-bottom:7px}.operation-layout .panel h2{margin:0 0 12px}
+.operation-layout .patterns{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.operation-layout .pattern{padding:8px 7px;min-width:0}.operation-layout .pattern small{margin-top:3px;font-size:10px}
+.operation-layout .row{gap:8px}.operation-layout .field{min-width:0}.operation-layout input,.operation-layout select{padding:9px}
+.operation-layout .controls{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.operation-layout .controls .btn{padding:10px 5px;font-size:11px}
+.operation-layout .display{padding:10px}.operation-layout .big{font-size:clamp(30px,4.5vw,58px)}.operation-layout .stats{margin-top:8px;gap:6px}.operation-layout .stat{padding:8px 10px}.operation-layout .stat b{font-size:17px;margin-top:3px}
+.operation-layout .sale-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.operation-layout .sale-title .btn{font-size:11px;padding:7px 9px}.operation-layout .ticket-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;min-height:26px}.operation-layout .ticket-list .hint{grid-column:1/-1}.operation-layout .chip{text-align:center;padding:5px 2px;white-space:nowrap}
+.pages{display:flex;gap:5px;align-items:center;justify-content:flex-end;margin-top:5px;font-size:10px;color:var(--muted)}.pages button{padding:4px 7px;border:1px solid #37547b;border-radius:6px;background:#122848;color:#fff;cursor:pointer}.pages button:disabled{opacity:.4;cursor:default}
+.footer{flex-shrink:0;min-height:31px;padding:6px 26px;border-top:1px solid #1b3150;background:#091426;color:#91a5c6;font-size:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:1000px) and (max-height:760px){header{height:58px;flex-basis:58px}main{padding:12px 20px}.view{gap:10px}.metric{min-height:92px;padding:10px}.metric-label{min-height:26px}.operation-layout>.panel{padding:12px}.operation-layout .ticket{margin-top:8px;padding-top:8px}.operation-layout .pattern{padding:6px}.operation-layout input,.operation-layout select{padding:7px}.operation-layout .display{padding:7px}.operation-layout .stat{padding:7px}.operation-layout .big{font-size:38px}.operation-layout .panel h2{margin-bottom:8px}.footer{min-height:25px;padding:4px 20px}}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{min-height:85px}.metric-label{min-height:18px}.metric-value{font-size:22px}.operation-layout .patterns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px),(max-height:560px){body{height:auto;min-height:100dvh;overflow:auto}header{padding:10px 12px;height:auto;flex-basis:auto;flex-wrap:wrap;gap:8px}.head-actions .clock{display:none}.brand{min-width:0}.brand small{font-size:9px}.nav{order:3;width:100%}.nav button{flex:1}main{padding:14px 12px;overflow:visible}.view{gap:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid,.operation-layout{grid-template-columns:1fr}.dashboard-grid .panel{min-height:220px}.operation-layout>.panel{min-height:auto}.operation-layout .controls{margin-top:12px}.footer{padding:8px 12px}.view-title{align-items:flex-start}.view-title h1{font-size:22px}.state-chip{font-size:10px}.metric{min-height:94px}.metric-label{min-height:25px}.operation-layout .patterns{grid-template-columns:repeat(3,minmax(0,1fr))}.operation-layout .field{min-width:95px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">Q</div><div><b>ቅመም ቢንጎ</b><small>INDEPENDENT GAME · CASHIER</small></div></div><span class="tag">NEW PROJECT / CASHIER</span></header>
+<header><div class="brand"><div class="logo">Q</div><div><b>QIMEM BINGO 10</b><small>ቅመም ቢንጎ · CASHIER</small></div></div>
+<nav class="nav" aria-label="Cashier navigation"><button id="navDashboard" type="button" class="active" aria-current="page">Dashboard</button><button id="navCashier" type="button">Cashier Control</button></nav>
+<div class="head-actions"><div class="clock"><b id="clockTime">--:--</b><small id="clockDate">Addis Ababa</small></div><button class="btn secondary" id="headerTV" type="button">TV Display ↗</button></div></header>
 <main>
-<div class="top"><div><div class="eyebrow">GAME OPERATIONS</div><h1>የካሸር መቆጣጠሪያ</h1><p>ካርድ፣ የማሸነፊያ ቅርጽና የጨዋታ ጥሪ ያስተዳድሩ።</p></div><div class="status"><span class="dot"></span><span id="status">ዝግጁ</span></div></div>
-<div class="layout">
+<section class="view" id="dashboardView" aria-label="Dashboard">
+<div class="view-title"><div><h1>Cashier Dashboard</h1><p>የዕለቱ ሽያጭ እና የጨዋታ ሁኔታ</p></div><div class="state-chip"><span class="dot" id="dashDot"></span><span id="dashStatus">ዝግጁ</span></div></div>
+<div class="metrics">
+<div class="metric"><div class="metric-label">የዛሬ ጠቅላላ ሽያጭ</div><strong class="metric-value" id="dashRevenue">0 ETB</strong><small class="metric-detail">Today's sales</small></div>
+<div class="metric"><div class="metric-label">ዛሬ የተሸጡ ካርዶች</div><strong class="metric-value" id="dashCards">0</strong><small class="metric-detail">Today’s registered cards</small></div>
+<div class="metric"><div class="metric-label">75 ጥሪ የጨረሱ ዙሮች</div><strong class="metric-value" id="dashRounds">0</strong><small class="metric-detail">Rounds with all 75 calls</small></div>
+<div class="metric"><div class="metric-label">የተከፈለ ሽልማት</div><strong class="metric-value">—</strong><small class="metric-detail">Payout records unavailable</small></div>
+<div class="metric"><div class="metric-label">የተጣራ ገቢ</div><strong class="metric-value">—</strong><small class="metric-detail">Requires payout records</small></div>
+<div class="metric"><div class="metric-label">የጨዋታ ሁኔታ</div><strong class="metric-value" id="dashGame">READY</strong><small class="metric-detail" id="dashCalls">0 / 75 calls</small></div>
+</div>
+<div class="dashboard-grid">
+<section class="panel"><div class="panel-title"><h2>የአሁኑ ጨዋታ</h2><small>Bingo 10</small></div>
+<div class="round-summary"><div class="current-call"><span>CURRENT CALL</span><strong id="dashNumber">—</strong><span id="dashNumberSub">0 / 75</span></div><div class="round-meta"><div class="kv"><span>የጨዋታ ዓይነት</span><b id="dashPattern">One Line</b></div><div class="kv"><span>የተመዘገቡ ካርዶች</span><b id="dashActiveCards">0</b></div><div class="kv"><span>የካርድ ዋጋ</span><b id="dashPrice">10 ETB</b></div><div class="progress" role="progressbar" aria-label="Calls completed" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" id="dashProgressBar"><div id="dashProgress"></div></div></div></div>
+<div class="panel-actions"><button class="btn primary" id="dashCashier" type="button">Cashier Control</button><button class="btn secondary" id="dashTV" type="button">TV Display ↗</button></div></section>
+<section class="panel"><div class="panel-title"><h2>የዛሬ የሽያጭ መዝገብ</h2><small>Latest 5</small></div><div class="transactions"><table><thead><tr><th>ካርድ</th><th>ሰዓት</th><th>ዋጋ (ETB)</th></tr></thead><tbody id="dashSalesList"><tr><td colspan="3" class="empty">ገና የዛሬ ሽያጭ የለም</td></tr></tbody></table></div><p class="local-note" id="legacyNote">ሪፖርቱ በዚህ ብራውዘር የተመዘገበ ሽያጭን ያሳያል።</p></section>
+</div></section>
+<section class="view" id="cashierView" aria-label="Cashier control" hidden>
+<div class="view-title operations-title"><div><h1>Cashier Control</h1><p>ካርድ ሽያጭ እና የጨዋታ ቁጥጥር</p></div><div class="state-chip"><span class="dot"></span><span id="status">ዝግጁ</span></div></div>
+<div class="operation-layout">
 <section class="panel">
-<h2>1 · የካርድ ብዛት እና የጨዋታ አቀማመጥ</h2>
+<h2>የካርድ ብዛት እና የጨዋታ አቀማመጥ</h2>
 <div class="row"><div class="field"><label>የመጀመሪያ ካርድ ቁጥር</label><input id="start" type="number" min="1" value="1"></div><div class="field"><label>በAdmin የተፈቀደ የመጨረሻ ቁጥር</label><input id="end" type="number" min="1" value="500"></div><div class="field"><label>የካርድ ዋጋ (ብር)</label><input id="price" type="number" min="0" value="10"></div></div>
-<div class="ticket"><h3>2 · የማሸነፊያ ቅርጽ ይምረጡ</h3><div class="patterns" id="patterns">
+<div class="ticket"><h3>የማሸነፊያ ቅርጽ ይምረጡ</h3><div class="patterns" id="patterns">
 <button class="pattern active" data-pattern="One Line">One Line<small>አንድ መስመር</small></button><button class="pattern" data-pattern="Two Lines">Two Lines<small>ሁለት መስመር</small></button><button class="pattern" data-pattern="Three Lines">Three Lines<small>ሶስት መስመር</small></button><button class="pattern" data-pattern="Square">Square<small>ካሬ</small></button><button class="pattern" data-pattern="Triangle">Triangle<small>ሶስት ማዕዘን</small></button><button class="pattern" data-pattern="Rectangle">Rectangle<small>አራት ማዕዘን</small></button><button class="pattern" data-pattern="Small T">Small T<small>ትንሽ T</small></button><button class="pattern" data-pattern="Big T">Big T<small>ትልቅ T</small></button><button class="pattern" data-pattern="Small X">Small X<small>ትንሽ X</small></button><button class="pattern" data-pattern="Big X">Big X<small>ትልቅ X</small></button><button class="pattern" data-pattern="Big Square">Big Square<small>ትልቅ ካሬ</small></button><button class="pattern" data-pattern="3×3 Square">3×3 Square<small>3×3 ካሬ</small></button><button class="pattern" data-pattern="Full House">Full House<small>ሙሉ ዝግ</small></button>
 </div></div>
-<div class="ticket"><h3>3 · የድምፅ ምርጫ</h3><div class="row"><div class="field"><label>የቁጥር ጥሪ ድምፅ</label><select id="voice"><option value="female">ሴት ድምፅ</option><option value="male">ወንድ ድምፅ</option><option value="alternate">ተለዋዋጭ ድምፅ</option></select></div><div class="field"><label>የጥሪ ፍጥነት</label><select id="speed"><option value="1">መደበኛ</option><option value="0.85">ቀስ ብሎ</option><option value="1.15">ፈጣን</option></select></div></div></div>
+<div class="ticket"><h3>የድምፅ ምርጫ</h3><div class="row"><div class="field"><label>የቁጥር ጥሪ ድምፅ</label><select id="voice"><option value="female">ሴት ድምፅ</option><option value="male">ወንድ ድምፅ</option><option value="alternate">ተለዋዋጭ ድምፅ</option></select></div><div class="field"><label>የጥሪ ፍጥነት</label><select id="speed"><option value="1">መደበኛ</option><option value="0.85">ቀስ ብሎ</option><option value="1.15">ፈጣን</option></select></div></div></div>
 <div class="controls"><button class="btn primary" id="play">▶ PLAY · ጀምር</button><button class="btn secondary" id="pause" disabled>Ⅱ PAUSE</button><button class="btn danger" id="reset">RESET</button><button class="btn secondary" id="tv">TV DISPLAY ↗</button></div>
 </section>
 <aside class="panel">
 <h2>የክፍለ ጨዋታ መረጃ</h2><div class="display"><div class="eyebrow">CURRENT CALL</div><div class="big" id="number">READY</div><p class="hint" id="callhint">ጨዋታውን ለመጀመር PLAY ይጫኑ።</p></div>
 <div class="stats"><div class="stat"><small>የተሸጡ ካርዶች</small><b id="sold">0</b></div><div class="stat"><small>የቀሩ ካርዶች</small><b id="remaining">500</b></div><div class="stat"><small>ጠቅላላ ሽያጭ (ብር)</small><b id="sales">0</b></div><div class="stat"><small>የተመረጠ ቅርጽ</small><b id="selected">One Line</b></div></div>
-<div class="ticket"><h3>ካርድ መሸጫ · የክፍያ ምዝገባ</h3><div class="row"><div class="field"><label>የሚሸጥ ካርድ ቁጥር</label><input id="saleCard" type="number" min="1" placeholder="ለምሳሌ 1"></div><div class="field" style="align-self:end"><button class="btn primary" id="sellCard" style="width:100%">＋ ካርድ መዝግብ</button></div></div><p class="hint" id="saleMessage">የተከፈለ ካርድ ቁጥር በእጅ ያስገቡ። ድግግሞሽ አይፈቀድም።</p></div><div class="ticket"><div class="row" style="align-items:center;justify-content:space-between"><h3>የተሸጡ ካርዶች ቁጥር</h3><button class="btn secondary" id="exportSales" type="button">↓ ሪፖርት CSV</button></div><div class="ticket-list" id="soldlist"><span class="hint">ገና ሽያጭ አልተመዘገበም</span></div></div>
-<div class="note">ይህ የአዲሱ ፕሮጀክት የCashier UI መጀመሪያ ነው። አሁን የቁጥጥር ስክሪኑ በአካባቢው ይሰራል፤ የካርድ ክፍያ፣ የተሸጡ ካርዶች እውነተኛ መረጃና የTV ቀጥታ ግንኙነት በተለየ backend ደረጃ ይገናኛሉ።</div>
-</aside></div></main>
+<div class="ticket"><h3>ካርድ መሸጫ · የክፍያ ምዝገባ</h3><div class="row"><div class="field"><label>የሚሸጥ ካርድ ቁጥር</label><input id="saleCard" type="number" min="1" placeholder="ለምሳሌ 1"></div><div class="field" style="align-self:end"><button class="btn primary" id="sellCard" style="width:100%">＋ ካርድ መዝግብ</button></div></div><p class="hint" id="saleMessage">የተከፈለ ካርድ ቁጥር በእጅ ያስገቡ። ድግግሞሽ አይፈቀድም።</p></div><div class="ticket"><div class="sale-title"><h3>የተሸጡ ካርዶች ቁጥር</h3><button class="btn secondary" id="exportSales" type="button">↓ ሪፖርት CSV</button></div><div class="ticket-list" id="soldlist"><span class="hint">ገና ሽያጭ አልተመዘገበም</span></div></div>
+<div class="pages"><button id="prevSold" type="button" aria-label="Previous cards">‹</button><span id="soldPage">0 / 0</span><button id="nextSold" type="button" aria-label="Next cards">›</button></div>
+</aside></div></section></main>
+<footer class="footer"><span>QIMEM BINGO 10 · Cashier</span><span id="storageStatus">Local cashier records · Same-browser TV connection</span></footer>
+
 <script src="./shared.js"></script>
 <script>
-const $=id=>document.getElementById(id);let chosen='One Line',running=false,paused=false,timer=null,call=0,sold=[],drawOrder=[],recent=[],nextCallAt=0,remainingDelay=5000;\nfunction syncTV(){QimemLive.publish({current:call?drawOrder[call-1]:null,recent:recent.slice(-8),pattern:chosen,status:running?(paused?'paused':'running'):'ready',message:call+' / 75'});}
-document.querySelectorAll('.pattern').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pattern').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.pattern;$('selected').textContent=chosen;syncTV()}));
-try{const saved=JSON.parse(localStorage.getItem('qimem-cashier-sold-v1')||'[]');if(Array.isArray(saved))sold=saved.filter(n=>Number.isInteger(n)&&n>0)}catch(e){sold=[]}\nfunction persistSales(){try{localStorage.setItem('qimem-cashier-sold-v1',JSON.stringify(sold))}catch(e){$('saleMessage').textContent='የአካባቢ ማስቀመጫ አልተሳካም።'}}\nfunction update(){const start=Math.max(1,Number($('start').value)||1),end=Math.max(start,Number($('end').value)||start);$('remaining').textContent=Math.max(0,end-start+1-sold.length);$('sold').textContent=sold.length;$('sales').textContent=(sold.length*(Number($('price').value)||0)).toLocaleString();$('soldlist').innerHTML=sold.length?sold.map(n=>'<span class="chip">#'+n+'</span>').join(''):'<span class="hint">ገና ሽያጭ አልተመዘገበም</span>'}
+'use strict';
+const $=id=>document.getElementById(id);
+let chosen='One Line',running=false,paused=false,timer=null,call=0,drawOrder=[],recent=[],soldPage=0;
+const PAGE_SIZE=6, OLD_KEY='qimem-cashier-sold-v1', STORE_KEY='qimem-cashier-dashboard-v1', ZONE='Africa/Addis_Ababa';
+let storageOK=true, model={legacy:[],sales:[],completed:[]};
+const isCard=n=>Number.isSafeInteger(n)&&n>0;
+function storageWarning(){storageOK=false;$('storageStatus').textContent='የአካባቢ ማስቀመጫ ችግር · Local storage unavailable';}
+function readModel(){
+ try{
+  const persisted=localStorage.getItem(STORE_KEY);
+  if(persisted!==null){
+   const v=JSON.parse(persisted);
+   if(!v||!Array.isArray(v.legacy)||!Array.isArray(v.sales)||!Array.isArray(v.completed))throw new Error('Invalid cashier records');
+   if(!v.sales.every(x=>x&&isCard(x.card)&&Number.isFinite(x.amount)&&x.amount>=0&&Number.isFinite(x.at)))throw new Error('Invalid sale');
+   model={legacy:v.legacy.filter(isCard),sales:v.sales,completed:v.completed.filter(Number.isFinite)};
+  }
+  const previous=JSON.parse(localStorage.getItem(OLD_KEY)||'[]');
+  if(!Array.isArray(previous))throw new Error('Invalid legacy records');
+  const known=new Set(model.sales.map(x=>x.card));
+  model.legacy=[...new Set([...model.legacy,...previous.filter(isCard)])].filter(n=>!known.has(n));
+ }catch(e){storageWarning()}
+}
+function saveModel(next){
+ if(!storageOK)return false;
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(next));model=next;return true}
+ catch(e){storageWarning();return false}
+}
+const getSold=()=>[...new Set([...model.legacy,...model.sales.map(x=>x.card)])].sort((a,b)=>a-b);
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const dateKey=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(ms);
+const timeLabel=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',hour12:false}).format(ms);
+function currentRange(){const start=Number($('start').value),end=Number($('end').value);return isCard(start)&&isCard(end)&&end>=start?{start,end}:null;}
+function priceNow(){const input=$('price');const p=Number(input.value);return input.value.trim()!==''&&Number.isFinite(p)&&p>=0&&input.validity.valid?p:null;}
+function clock(){
+ const now=Date.now();$('clockTime').textContent=timeLabel(now);
+ $('clockDate').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,day:'numeric',month:'short',year:'numeric'}).format(now);
+ renderDashboard();
+}
+function renderDashboard(){
+ const today=dateKey(Date.now()), sales=model.sales.filter(x=>dateKey(x.at)===today), sum=sales.reduce((a,x)=>a+x.amount,0);
+ $('dashRevenue').textContent=fmt(sum)+' ETB';$('dashCards').textContent=fmt(sales.length);
+ $('dashRounds').textContent=fmt(model.completed.filter(x=>dateKey(x)===today).length);
+ const state=call===75?'COMPLETE':running?(paused?'PAUSED':'LIVE'):'READY';
+ $('dashGame').textContent=state;$('dashStatus').textContent=state==='LIVE'?'በሂደት ላይ':state==='PAUSED'?'ቆሟል':state==='COMPLETE'?'ጥሪ ተጠናቋል':'ዝግጁ';
+ $('dashDot').style.background=state==='LIVE'?'#54d4a2':state==='COMPLETE'?'#79aaff':'#e5b657';
+ $('dashNumber').textContent=call?drawOrder[call-1]:'—';$('dashCalls').textContent=call+' / 75 calls';$('dashNumberSub').textContent=call+' / 75';
+ $('dashPattern').textContent=chosen;$('dashActiveCards').textContent=fmt(getSold().length);
+ const price=priceNow();$('dashPrice').textContent=price===null?'—':fmt(price)+' ETB';
+ $('dashProgress').style.width=(call/75*100)+'%';$('dashProgressBar').setAttribute('aria-valuenow',String(call));
+ const list=$('dashSalesList');list.replaceChildren();
+ if(!sales.length){const tr=list.insertRow();const td=tr.insertCell();td.colSpan=3;td.className='empty';td.textContent='ገና የዛሬ ሽያጭ የለም';}
+ else for(const sale of sales.slice().sort((a,b)=>b.at-a.at).slice(0,5)){const tr=list.insertRow();tr.insertCell().textContent='#'+sale.card;tr.insertCell().textContent=timeLabel(sale.at);tr.insertCell().textContent=fmt(sale.amount);}
+ $('legacyNote').textContent=(!storageOK?'ማስቀመጫ ችግር አለ። ': '')+'ሪፖርቱ በዚህ ብራውዘር የተመዘገበ ሽያጭ ብቻ ነው።'+(model.legacy.length?' '+fmt(model.legacy.length)+' የቆዩ ካርዶች ቀንና ዋጋ ስለሌላቸው በዛሬ ሪፖርት አልተካተቱም።':'');
+}
+function showView(which){
+ const dashboard=which==='dashboard';
+ $('dashboardView').hidden=!dashboard;$('cashierView').hidden=dashboard;
+ for(const [id,active] of [['navDashboard',dashboard],['navCashier',!dashboard]]){
+  $(id).classList.toggle('active',active);if(active)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
+ }
+ if(dashboard)renderDashboard();
+}
+$('navDashboard').onclick=()=>showView('dashboard');$('navCashier').onclick=()=>showView('cashier');$('dashCashier').onclick=()=>showView('cashier');
+function openTV(){window.open('./tv.html','qimemNewBingoTV');}
+$('tv').onclick=openTV;$('headerTV').onclick=openTV;$('dashTV').onclick=openTV;
+function syncTV(){
+ if(window.QimemLive)window.QimemLive.publish({current:call?drawOrder[call-1]:null,recent:recent.slice(-8),pattern:chosen,status:running?(paused?'paused':'running'):'ready',message:call+' / 75'});
+ renderDashboard();
+}
+document.querySelectorAll('.pattern').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.pattern').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=b.dataset.pattern;$('selected').textContent=chosen;syncTV();
+}));
+function update(){
+ const range=currentRange(),sold=getSold(),inRange=range?sold.filter(n=>n>=range.start&&n<=range.end).length:0;
+ $('remaining').textContent=range?fmt(Math.max(0,range.end-range.start+1-inRange)):'—';
+ $('sold').textContent=fmt(sold.length);
+ $('sales').textContent=model.legacy.length?'—':fmt(model.sales.reduce((a,s)=>a+s.amount,0));
+ $('sales').title=model.legacy.length?'Older registrations have no recorded price':'Recorded total of registered sales';
+ const count=Math.ceil(sold.length/PAGE_SIZE);soldPage=Math.min(soldPage,Math.max(0,count-1));
+ const list=$('soldlist');list.replaceChildren();
+ if(sold.length){for(const n of sold.slice(soldPage*PAGE_SIZE,(soldPage+1)*PAGE_SIZE)){const el=document.createElement('span');el.className='chip';el.textContent='#'+n;list.append(el)}}
+ else{const el=document.createElement('span');el.className='hint';el.textContent='ገና ሽያጭ አልተመዘገበም';list.append(el)}
+ $('prevSold').disabled=soldPage===0;$('nextSold').disabled=soldPage>=count-1;$('soldPage').textContent=(count?soldPage+1:0)+' / '+count;
+ renderDashboard();
+}
+$('prevSold').onclick=()=>{soldPage--;update()};$('nextSold').onclick=()=>{soldPage++;update()};
 ['start','end','price'].forEach(id=>$(id).addEventListener('change',update));
-function speak(n){if(!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices();let pool=voices.filter(v=>/^am/i.test(v.lang)||/ethiop|amhar/i.test(v.name));if(!pool.length)pool=voices.filter(v=>/^en/i.test(v.lang));if(!pool.length)return;const gender=$('voice').value;let candidates=pool;if(gender==='female')candidates=pool.filter(v=>/female|woman|zira|samantha|victoria|karen|susan|ava|jenny/i.test(v.name));if(gender==='male')candidates=pool.filter(v=>/male|man|david|mark|daniel|alex|guy/i.test(v.name));if(!candidates.length)candidates=pool;const v=candidates[n%candidates.length];const u=new SpeechSynthesisUtterance(String(n));u.voice=v;u.rate=Number($('speed').value);speechSynthesis.cancel();speechSynthesis.speak(u)}
-function sellCard(){const n=Number($('saleCard').value),start=Math.max(1,Number($('start').value)||1),end=Math.max(start,Number($('end').value)||start);if(!Number.isInteger(n)||n<start||n>end){$('saleMessage').textContent='ካርዱ በተፈቀደው የቁጥር ክልል ውስጥ አይደለም።';return}if(sold.includes(n)){$('saleMessage').textContent='ይህ ካርድ ቀድሞ ተመዝግቧል።';return}sold.push(n);sold.sort((a,b)=>a-b);persistSales();$('saleCard').value='';$('saleMessage').textContent='ካርድ #'+n+' ተመዝግቧል።';update()}
-$('sellCard').onclick=sellCard;$('exportSales').onclick=()=>{const price=Number($('price').value)||0;const rows=[['Card Number','Unit Price ETB'],...sold.map(n=>[n,price])];const csv='\\uFEFF'+rows.map(row=>row.join(',')).join('\\r\\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='qimem-bingo-sales.csv';a.click();URL.revokeObjectURL(url)};$('saleCard').addEventListener('keydown',e=>{if(e.key==='Enter')sellCard()});
-function stop(){clearTimeout(timer);timer=null;running=false;paused=false;$('play').disabled=false;$('pause').disabled=true;$('status').textContent='ቆሟል';syncTV()}
-function scheduleNext(delay){clearTimeout(timer);if(!running||paused)return;timer=setTimeout(()=>{if(!running||paused)return;if(call>=75){stop();$('callhint').textContent='የቁጥር ጥሪ ተጠናቋል';return}call++;const n=drawOrder[call-1];$('number').textContent=n;recent.push(n);syncTV();speak(n);if(call>=75){stop();$('callhint').textContent='የቁጥር ጥሪ ተጠናቋል'}else scheduleNext(5000/Number($('speed').value||1))},delay)}
-$('play').onclick=()=>{if(running)return;if(!drawOrder.length){drawOrder=Array.from({length:75},(_,i)=>i+1);for(let i=drawOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[drawOrder[i],drawOrder[j]]=[drawOrder[j],drawOrder[i]]}}if(call>=75){$('callhint').textContent='ጥሪዎቹ ተጠናቀዋል። RESET በመጫን አዲስ ዙር ይጀምሩ።';return}running=true;paused=false;$('play').disabled=true;$('pause').disabled=false;$('pause').textContent='Ⅱ PAUSE';$('status').textContent='በሂደት ላይ';syncTV();$('callhint').textContent='ቁጥሮች በየጥሪ ፍጥነት ይጠራሉ።';scheduleNext(call===0?300:5000/Number($('speed').value||1))};
-$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';$('status').textContent=paused?'ቆሟል':'በሂደት ላይ';syncTV();if(paused){clearTimeout(timer);speechSynthesis?.pause()}else{speechSynthesis?.resume();scheduleNext(5000/Number($('speed').value||1))}};
-$('reset').onclick=()=>{stop();call=0;drawOrder=[];recent=[];syncTV();$('number').textContent='READY';$('callhint').textContent='ጨዋታውን ለመጀመር PLAY ይጫኑ።';$('pause').textContent='Ⅱ PAUSE';speechSynthesis?.cancel()};
-$('tv').onclick=()=>window.open('./tv.html','qimemNewBingoTV');
-update();
+function speak(n){
+ if(!('speechSynthesis'in window))return;
+ const voices=speechSynthesis.getVoices();let pool=voices.filter(v=>/^am/i.test(v.lang)||/ethiop|amhar/i.test(v.name));
+ if(!pool.length)pool=voices.filter(v=>/^en/i.test(v.lang));if(!pool.length)return;
+ const gender=$('voice').value;let candidates=pool;
+ if(gender==='female')candidates=pool.filter(v=>/female|woman|zira|samantha|victoria|karen|susan|ava|jenny/i.test(v.name));
+ if(gender==='male')candidates=pool.filter(v=>/(^|[\s-])male|(^|[\s-])man|david|mark|daniel|alex|guy/i.test(v.name));
+ if(!candidates.length)candidates=pool;const v=candidates[n%candidates.length],u=new SpeechSynthesisUtterance(String(n));
+ u.voice=v;u.rate=Number($('speed').value);speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function sellCard(){
+ const n=Number($('saleCard').value),range=currentRange(),price=priceNow();
+ if(!range||!isCard(n)||n<range.start||n>range.end){$('saleMessage').textContent='ካርዱ በተፈቀደው የቁጥር ክልል ውስጥ አይደለም።';return}
+ if(price===null){$('saleMessage').textContent='ትክክለኛ የካርድ ዋጋ ያስገቡ።';return}
+ if(getSold().includes(n)){$('saleMessage').textContent='ይህ ካርድ ቀድሞ ተመዝግቧል።';return}
+ const next={...model,sales:[...model.sales,{card:n,amount:price,at:Date.now()}]};
+ if(!saveModel(next)){$('saleMessage').textContent='ሽያጩ አልተመዘገበም። የማስቀመጫ ችግሩን ይፍቱ።';return}
+ try{localStorage.setItem(OLD_KEY,JSON.stringify(getSold()))}catch(e){}
+ $('saleCard').value='';$('saleMessage').textContent='ካርድ #'+n+' ተመዝግቧል።';update();
+}
+$('sellCard').onclick=sellCard;$('saleCard').addEventListener('keydown',e=>{if(e.key==='Enter')sellCard()});
+$('exportSales').onclick=()=>{
+ const rows=[['Card Number','Unit Price ETB','Recorded Date (ISO UTC)'],...model.legacy.map(n=>[n,'','']),...model.sales.map(x=>[x.card,x.amount,new Date(x.at).toISOString()])];
+ const csv='\uFEFF'+rows.map(row=>row.join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='qimem-bingo-sales.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function stop(){clearTimeout(timer);timer=null;running=false;paused=false;$('play').disabled=false;$('pause').disabled=true;$('status').textContent='ቆሟል';syncTV();}
+function finishRound(){
+ if(call===75){const next={...model,completed:[...model.completed,Date.now()]};saveModel(next);}
+ stop();$('status').textContent='ጥሪ ተጠናቋል';$('callhint').textContent='የቁጥር ጥሪ ተጠናቋል';
+}
+function scheduleNext(delay){
+ clearTimeout(timer);if(!running||paused)return;
+ timer=setTimeout(()=>{
+  if(!running||paused)return;
+  if(call>=75){stop();return}
+  call++;const n=drawOrder[call-1];$('number').textContent=n;recent.push(n);syncTV();speak(n);
+  if(call>=75)finishRound();else scheduleNext(5000/Number($('speed').value||1));
+ },delay);
+}
+$('play').onclick=()=>{
+ if(running)return;
+ if(!drawOrder.length){drawOrder=Array.from({length:75},(_,i)=>i+1);for(let i=drawOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[drawOrder[i],drawOrder[j]]=[drawOrder[j],drawOrder[i]]}}
+ if(call>=75){$('callhint').textContent='ጥሪዎቹ ተጠናቀዋል። RESET በመጫን አዲስ ዙር ይጀምሩ።';return}
+ running=true;paused=false;$('play').disabled=true;$('pause').disabled=false;$('pause').textContent='Ⅱ PAUSE';$('status').textContent='በሂደት ላይ';syncTV();$('callhint').textContent='ቁጥሮች በየጥሪ ፍጥነት ይጠራሉ።';scheduleNext(call===0?300:5000/Number($('speed').value||1));
+};
+$('pause').onclick=()=>{
+ if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';$('status').textContent=paused?'ቆሟል':'በሂደት ላይ';syncTV();
+ if(paused){clearTimeout(timer);window.speechSynthesis?.pause()}else{window.speechSynthesis?.resume();scheduleNext(5000/Number($('speed').value||1))}
+};
+$('reset').onclick=()=>{stop();call=0;drawOrder=[];recent=[];$('number').textContent='READY';$('status').textContent='ዝግጁ';$('callhint').textContent='ጨዋታውን ለመጀመር PLAY ይጫኑ።';$('pause').textContent='Ⅱ PAUSE';window.speechSynthesis?.cancel();syncTV();};
+readModel();update();clock();setInterval(clock,10000);
 </script></body></html>
