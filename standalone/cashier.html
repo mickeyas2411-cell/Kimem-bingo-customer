@@ -34,6 +34,10 @@ main{grid-template-columns:minmax(0,7fr) minmax(345px,3fr);gap:12px;padding:12px
 @media(max-width:1250px){main{grid-template-columns:minmax(0,2fr) minmax(345px,1fr)}.card-grid{grid-template-columns:repeat(13,minmax(0,1fr))}.card-number{font-size:15px}.card-number .number-status{font-size:7px}}
 @media(max-width:1020px){.card-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
 @media(max-width:850px),(max-height:580px){body{height:auto;min-height:100dvh;overflow:auto}header{height:auto;flex-basis:auto}.head-title{display:none}main{display:flex;flex-direction:column;overflow:visible}.card-grid{flex:none;max-height:50dvh;min-height:220px;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:46px}.controls-panel{min-height:auto}.controls-panel .local-caption{margin-top:5px}.card-number{font-size:17px}}
+</style><style>
+.winning-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.winning-mode{font-size:13px;padding:12px 8px;background:#152b48;border-color:#3c5d87;color:#d8e6ff}.winning-mode.active{background:linear-gradient(125deg,#f9d889,#d49a3c);border-color:#eccc80;color:#241a08}
+.controls-panel .panel-head{align-items:flex-start}.controls-panel .panel-head h2{flex-shrink:0}.controls-panel #selected{max-width:48%;text-align:right;overflow-wrap:anywhere;line-height:1.3}
+.pattern-dialog{box-sizing:border-box;width:min(420px,calc(100% - 28px));max-height:90dvh;overflow:auto;border:1px solid #41648d;border-radius:16px;background:linear-gradient(145deg,#152a49,#0b192e);color:#f2f6ff;padding:20px;box-shadow:0 20px 65px #0009}.pattern-dialog::backdrop{background:#030915bb;backdrop-filter:blur(2px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog-head h2{margin:0;color:#f6d384;font-size:21px}.dialog-head .btn{padding:5px 10px;font-size:18px}.dialog-hint{margin:10px 0 17px;color:#b7c9e2;font-size:13px;line-height:1.5}.pattern-dialog .field{margin:11px 0;display:block}.pattern-dialog .field label{font-size:12px}.pattern-dialog select{padding:11px 12px;font-size:14px}.pattern-dialog [hidden]{display:none!important}.pattern-error{font-size:12px;color:#ffc1be;min-height:18px;margin:8px 0}.dialog-actions{display:flex;gap:8px}.dialog-actions .btn{flex:1;padding:11px}.winning-mode:disabled{opacity:.45}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo">Q</div><div><b>QIMEM BINGO 10</b><small>ቅመም ቢንጎ · CASHIER</small></div></div><div class="head-title">CASHIER CONTROL <small>ROUND <b id="headerRound" class="headerRound">00001</b></small></div><div class="head-actions"><div class="clock"><b id="clockTime">--:--</b><small id="clockDate">Addis Ababa</small></div><div class="state-chip"><span class="dot"></span><span id="status">ዝግጁ</span></div><button class="btn secondary" id="headerTV" type="button">TV Display</button></div></header>
@@ -54,19 +58,19 @@ main{grid-template-columns:minmax(0,7fr) minmax(345px,3fr);gap:12px;padding:12px
 <div class="control-row"><button id="play" class="btn primary" type="button">PLAY</button><button id="pause" class="btn secondary" type="button" disabled>PAUSE</button><button id="nextBall" class="btn secondary" type="button" disabled>NEXT BALL</button></div>
 <div class="finish-row"><button id="finishRound" class="btn danger" type="button" disabled>FINISH ROUND</button><button id="newRound" class="btn secondary" type="button" disabled>NEW ROUND</button></div>
 <div class="group"><h3>የካርድ ብዛት እና ዋጋ</h3><div class="row"><div class="field"><label for="end">የካርድ ብዛት (1–10,000)</label><input id="end" type="number" min="1" max="10000" step="1" value="1000"></div><div class="field"><label for="price">የካርድ ዋጋ (ETB)</label><input id="price" type="number" min="0" step="0.01" value="10"></div></div></div>
-<div class="group"><h3>የማሸነፊያ ቅርጽ</h3><div class="patterns" id="patterns">
-<button class="pattern active" data-pattern="One Line">One Line<small>አንድ መስመር</small></button><button class="pattern" data-pattern="Two Lines">Two Lines<small>ሁለት መስመር</small></button><button class="pattern" data-pattern="Three Lines">Three Lines<small>ሶስት መስመር</small></button><button class="pattern" data-pattern="Square">Square<small>ካሬ</small></button><button class="pattern" data-pattern="Triangle">Triangle<small>ሶስት ማዕዘን</small></button><button class="pattern" data-pattern="Rectangle">Rectangle<small>አራት ማዕዘን</small></button><button class="pattern" data-pattern="Small T">Small T<small>ትንሽ T</small></button><button class="pattern" data-pattern="Big T">Big T<small>ትልቅ T</small></button><button class="pattern" data-pattern="Small X">Small X<small>ትንሽ X</small></button><button class="pattern" data-pattern="Big X">Big X<small>ትልቅ X</small></button><button class="pattern" data-pattern="Big Square">Big Square<small>ትልቅ ካሬ</small></button><button class="pattern" data-pattern="3×3 Square">3×3 Square<small>3×3 ካሬ</small></button><button class="pattern" data-pattern="Full House">Full House<small>ሙሉ ዝግ</small></button>
-</div></div>
+<div class="group"><h3>የማሸነፊያ ቅርጽ</h3><div class="winning-modes"><button class="btn winning-mode active" id="singlePattern" type="button" aria-pressed="true">SINGLE</button><button class="btn winning-mode" id="multiPattern" type="button" aria-pressed="false">MULTI</button></div></div>
 <div class="group"><h3>የድምፅ ምርጫ</h3><div class="row"><div class="field"><label>የቁጥር ጥሪ ድምፅ</label><select id="voice"><option value="female">ሴት ድምፅ</option><option value="male">ወንድ ድምፅ</option><option value="alternate">ተለዋዋጭ ድምፅ</option></select></div><div class="field"><label>የጥሪ ፍጥነት</label><select id="speed"><option value="1">መደበኛ</option><option value="0.85">ቀስ ብሎ</option><option value="1.15">ፈጣን</option></select></div></div></div>
 <p class="local-caption">የተመዘገቡ ካርዶች ለዚህ ዙር ብቻ ናቸው። NEW ROUND ሲጫኑ ለቀጣይ ዙር ዝግጁ ይሆናሉ።</p></section></main>
 <footer class="footer"><span>QIMEM BINGO 10 · Cashier</span><span id="storageStatus">Local cashier records · Same-browser TV connection</span></footer>
+<dialog id="patternDialog" class="pattern-dialog" aria-labelledby="patternDialogTitle"><div class="dialog-head"><h2 id="patternDialogTitle">SINGLE</h2><button id="closePatterns" type="button" class="btn secondary" aria-label="Close">×</button></div><p id="patternInstruction" class="dialog-hint">አንድ የማሸነፊያ ቅርጽ ይምረጡ።</p><div id="patternCountField" class="field" hidden><label for="patternCount">የማሸነፊያ ቅርጾች ብዛት</label><select id="patternCount"><option value="2">2 Patterns</option><option value="3">3 Patterns</option></select></div><div class="field"><label for="firstPattern">Pattern 1</label><select id="firstPattern"><option value="">ቅርጽ ይምረጡ</option><option value="One Line">One Line · አንድ መስመር</option><option value="Two Lines">Two Lines · ሁለት መስመር</option><option value="Three Lines">Three Lines · ሶስት መስመር</option><option value="Square">Square · ካሬ</option><option value="Triangle">Triangle · ሶስት ማዕዘን</option><option value="Rectangle">Rectangle · አራት ማዕዘን</option><option value="Small T">Small T · ትንሽ T</option><option value="Big T">Big T · ትልቅ T</option><option value="Small X">Small X · ትንሽ X</option><option value="Big X">Big X · ትልቅ X</option><option value="Big Square">Big Square · ትልቅ ካሬ</option><option value="3×3 Square">3×3 Square · 3×3 ካሬ</option><option value="Full House">Full House · ሙሉ ዝግ</option></select></div><div class="field" id="secondPatternField" hidden><label for="secondPattern">Pattern 2</label><select id="secondPattern"><option value="">ቅርጽ ይምረጡ</option><option value="One Line">One Line · አንድ መስመር</option><option value="Two Lines">Two Lines · ሁለት መስመር</option><option value="Three Lines">Three Lines · ሶስት መስመር</option><option value="Square">Square · ካሬ</option><option value="Triangle">Triangle · ሶስት ማዕዘን</option><option value="Rectangle">Rectangle · አራት ማዕዘን</option><option value="Small T">Small T · ትንሽ T</option><option value="Big T">Big T · ትልቅ T</option><option value="Small X">Small X · ትንሽ X</option><option value="Big X">Big X · ትልቅ X</option><option value="Big Square">Big Square · ትልቅ ካሬ</option><option value="3×3 Square">3×3 Square · 3×3 ካሬ</option><option value="Full House">Full House · ሙሉ ዝግ</option></select></div><div class="field" id="thirdPatternField" hidden><label for="thirdPattern">Pattern 3</label><select id="thirdPattern"><option value="">ቅርጽ ይምረጡ</option><option value="One Line">One Line · አንድ መስመር</option><option value="Two Lines">Two Lines · ሁለት መስመር</option><option value="Three Lines">Three Lines · ሶስት መስመር</option><option value="Square">Square · ካሬ</option><option value="Triangle">Triangle · ሶስት ማዕዘን</option><option value="Rectangle">Rectangle · አራት ማዕዘን</option><option value="Small T">Small T · ትንሽ T</option><option value="Big T">Big T · ትልቅ T</option><option value="Small X">Small X · ትንሽ X</option><option value="Big X">Big X · ትልቅ X</option><option value="Big Square">Big Square · ትልቅ ካሬ</option><option value="3×3 Square">3×3 Square · 3×3 ካሬ</option><option value="Full House">Full House · ሙሉ ዝግ</option></select></div><p id="patternError" class="pattern-error" role="status"></p><div class="dialog-actions"><button class="btn secondary" id="cancelPatterns" type="button">Cancel</button><button class="btn primary" id="applyPatterns" type="button">Apply</button></div></dialog>
 <script src="./shared.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),KEY='qimem-cashier-dashboard-v1',OLD='qimem-cashier-sold-v1',ZONE='Africa/Addis_Ababa';
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),isCard=n=>Number.isSafeInteger(n)&&n>=1&&n<=10000;
-const patterns=[...document.querySelectorAll('.pattern')].map(b=>b.dataset.pattern);
-const baseRound=(id=1,settings={})=>({id,status:'ready',maximum:settings.maximum??1000,price:settings.price??10,pattern:settings.pattern??'One Line',mode:settings.mode??'auto',voice:settings.voice??'female',speed:settings.speed??1,order:[],call:0,startedAt:null,endedAt:null});
+const patterns=["One Line","Two Lines","Three Lines","Square","Triangle","Rectangle","Small T","Big T","Small X","Big X","Big Square","3×3 Square","Full House"];
+function patternConfig(settings={}){const supplied=Array.isArray(settings.winningPatterns)?[...new Set(settings.winningPatterns.filter(p=>patterns.includes(p)))]:[];if(settings.patternMode==='multi'&&(supplied.length===2||supplied.length===3))return {patternMode:'multi',winningPatterns:supplied,patternRule:'all',pattern:supplied.join(' + ')};const single=patterns.includes(settings.pattern)?settings.pattern:(supplied[0]||'One Line');return {patternMode:'single',winningPatterns:[single],patternRule:'all',pattern:single};}
+const baseRound=(id=1,settings={})=>({id,status:'ready',maximum:settings.maximum??1000,price:settings.price??10,...patternConfig(settings),mode:settings.mode??'auto',voice:settings.voice??'female',speed:settings.speed??1,order:[],call:0,startedAt:null,endedAt:null});
 let model={version:2,revision:0,legacy:[],sales:[],completed:[],history:[],round:baseRound()},selectedCards=new Set(),timer=null,storageOK=true;
 let soldSet=new Set(),gridMaximum=0;
 function message(text,type=''){const el=$('saleMessage');el.textContent=text;el.className='sale-message'+(type?' '+type:'');}
@@ -76,7 +80,7 @@ function readData(){
  if(v?.version===2){
   if(!Array.isArray(v.legacy)||!Array.isArray(v.sales)||!Array.isArray(v.completed)||!Array.isArray(v.history)||!v.round||!Number.isSafeInteger(v.round.id)||!isCard(v.round.maximum)||!Number.isFinite(v.round.price)||v.round.price<0||!['ready','running','paused','finished'].includes(v.round.status)||!['manual','auto'].includes(v.round.mode)||!Array.isArray(v.round.order)||!Number.isInteger(v.round.call)||v.round.call<0||v.round.call>75||v.round.call>v.round.order.length)throw new Error('Invalid stored round');
   if(!v.sales.every(x=>x&&Number.isSafeInteger(x.card)&&x.card>0&&Number.isFinite(x.amount)&&x.amount>=0&&Number.isFinite(x.at)&&Number.isSafeInteger(x.roundId)))throw new Error('Invalid sales');
-  return v;
+  return {...v,round:{...v.round,...patternConfig(v.round)}};
  }
  if(v&&(!Array.isArray(v.legacy)||!Array.isArray(v.sales)||!Array.isArray(v.completed)))throw new Error('Invalid earlier records');
  const legacyRaw=JSON.parse(localStorage.getItem(OLD)||'[]');if(!Array.isArray(legacyRaw))throw new Error('Invalid earlier cards');
@@ -147,11 +151,11 @@ function renderControls(){
  for(const [id,mode] of [['manualMode','manual'],['autoMode','auto']]){const b=$(id),active=r.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=!storageOK||finished;}
  $('end').value=String(r.maximum);$('end').disabled=!storageOK||!ready;$('price').value=String(r.price);$('price').disabled=!storageOK||!ready||soldSet.size>0;
  $('voice').value=r.voice;$('speed').value=String(r.speed);$('voice').disabled=!storageOK||finished;$('speed').disabled=!storageOK||finished;
- for(const b of document.querySelectorAll('.pattern')){b.classList.toggle('active',b.dataset.pattern===r.pattern);b.disabled=!storageOK||!ready;}
+ for(const [id,mode] of [['singlePattern','single'],['multiPattern','multi']]){const b=$(id),active=r.patternMode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=!storageOK||!ready;}
 }
 function syncTV(){
  const r=model.round,called=r.order.slice(0,r.call);
- if(window.QimemLive)window.QimemLive.publish({current:called.length?called[called.length-1]:null,recent:called.slice(-8),pattern:r.pattern,status:r.status==='running'?'running':r.status==='paused'?'paused':'ready',message:r.call+' / 75'});
+ if(window.QimemLive)window.QimemLive.publish({current:called.length?called[called.length-1]:null,recent:called.slice(-8),pattern:r.pattern,patternMode:r.patternMode,winningPatterns:r.winningPatterns,patternRule:r.patternRule,status:r.status==='running'?'running':r.status==='paused'?'paused':'ready',message:r.call+' / 75'});
 }
 function refreshAll(){refreshSold();updateGrid();renderSales();renderControls();}
 function clock(){const now=Date.now();$('clockTime').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('clockDate').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,day:'numeric',month:'short',year:'numeric'}).format(now);}
@@ -183,7 +187,37 @@ $('price').addEventListener('change',()=>{
  if(model.round.status!=='ready'||soldSet.size||$('price').value.trim()===''||!Number.isFinite(p)||p<0||!$('price').validity.valid){message('ዋጋውን ከሽያጭ በፊት ብቻ ይቀይሩ።','error');renderControls();return}
  if(setRound({price:p})){renderSelection();renderControls();}else renderControls();
 });
-for(const b of document.querySelectorAll('.pattern'))b.onclick=()=>{if(model.round.status==='ready'&&patterns.includes(b.dataset.pattern)&&setRound({pattern:b.dataset.pattern})){renderControls();syncTV();}};
+let editPatternMode='single';
+const selectors=['firstPattern','secondPattern','thirdPattern'];
+function chosenPatternValues(){return selectors.slice(0,editPatternMode==='single'?1:Number($('patternCount').value)).map(id=>$(id).value);}
+function validatePatternChoices(){
+ const values=chosenPatternValues(),specified=values.every(v=>patterns.includes(v)),distinct=new Set(values).size===values.length;
+ const error=!specified?'ሁሉንም የቅርጽ መምረጫ ቦክሶች ይሙሉ።':!distinct?'የተለያዩ ቅርጾችን ብቻ ይምረጡ።':'';
+ $('patternError').textContent=error;$('applyPatterns').disabled=!!error;return !error;
+}
+function patternFields(){
+ const multi=editPatternMode==='multi',count=multi?Number($('patternCount').value):1;
+ $('patternCountField').hidden=!multi;$('secondPatternField').hidden=count<2;$('thirdPatternField').hidden=count<3;
+ validatePatternChoices();
+}
+function editPatterns(mode){
+ if(!storageOK||model.round.status!=='ready')return;
+ editPatternMode=mode;const current=model.round.winningPatterns;
+ $('patternDialogTitle').textContent=mode==='single'?'SINGLE':'MULTI';
+ $('patternInstruction').textContent=mode==='single'?'አንድ የማሸነፊያ ቅርጽ ይምረጡ።':'የተለያዩ ሁለት ወይም ሦስት ቅርጾችን ይምረጡ። ለማሸነፍ ሁሉንም ማሟላት ያስፈልጋል።';
+ $('patternCount').value=mode==='multi'&&current.length===3?'3':'2';
+ selectors.forEach((id,i)=>{$(id).value=current[i]||'';});
+ patternFields();$('patternDialog').showModal();
+}
+$('singlePattern').onclick=()=>editPatterns('single');$('multiPattern').onclick=()=>editPatterns('multi');
+$('patternCount').addEventListener('change',patternFields);
+ selectors.forEach(id=>$(id).addEventListener('change',validatePatternChoices));
+$('closePatterns').onclick=$('cancelPatterns').onclick=()=>$('patternDialog').close();
+$('applyPatterns').onclick=()=>{
+ if(!validatePatternChoices()||model.round.status!=='ready')return;
+ const chosen=chosenPatternValues(),next={patternMode:editPatternMode,winningPatterns:chosen,patternRule:'all',pattern:chosen.join(' + ')};
+ if(setRound(next)){renderControls();syncTV();$('patternDialog').close();}
+};
 $('voice').addEventListener('change',()=>{const voice=$('voice').value;if(['female','male','alternate'].includes(voice)&&setRound({voice}))renderControls();});
 $('speed').addEventListener('change',()=>{const speed=Number($('speed').value);if([0.85,1,1.15].includes(speed)&&setRound({speed})){renderControls();schedule();}});
 function speak(n){
@@ -203,7 +237,7 @@ function schedule(delay){
 function finish(reason,call=model.round.call){
  clearTimeout(timer);timer=null;
  const r=model.round;if(!['running','paused'].includes(r.status))return;
- const endedAt=Date.now(),history=[...model.history,{id:r.id,startedAt:r.startedAt,endedAt,calls:r.order.slice(0,call),pattern:r.pattern,reason}];
+ const endedAt=Date.now(),history=[...model.history,{id:r.id,startedAt:r.startedAt,endedAt,calls:r.order.slice(0,call),pattern:r.pattern,winningPatterns:[...r.winningPatterns],patternMode:r.patternMode,patternRule:r.patternRule,reason}];
  const completed=call===75?[...model.completed,endedAt]:model.completed;
  if(setRound({status:'finished',call,endedAt},{history,completed})){refreshAll();syncTV();message('ዙሩ ተጠናቋል። ለቀጣዩ ዙር NEW ROUND ይጫኑ።','success');}
 }
