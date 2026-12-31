@@ -1,0 +1,116 @@
+/* QIMEM TV Bingo — visual theme only. Original assets and functionality retained. */
+:root {
+  color-scheme: light;
+  --paper:#faf5ed; --ivory:#f5eddf; --gold:#b48a46; --gold-deep:#805b32;
+  --ink:#322019; --muted:#756451; --line:#d2bb98; --white:#fffaf2;
+  --champagne:#e9d2a2; --coffee:#3d281c; --dark-coffee:#25170f;
+  --surface:#fffdf8; --shadow:0 8px 24px rgba(57,35,23,.08);
+  --bg:var(--paper); --panel:var(--surface);
+}
+.qimem-cashier,.qimem-tv {color:var(--ink);background:radial-gradient(ellipse at 100% 0,#e8d6b9 0,transparent 44%),var(--paper)}
+.qimem-mascot {
+  background: #fbf5e9 url('./qimem-brand.jpg') no-repeat;
+  background-size: 274% 137%; background-position:7% 50%;
+  flex-shrink:0; border:1px solid #ddc9a9; border-radius:12px;
+  box-shadow:none; overflow:hidden;
+}
+.qimem-cashier header {background:#fffaf2;border-color:var(--line);box-shadow:0 3px 15px #3923170a}
+.qimem-cashier .brand b{color:var(--ink);font-weight:950;letter-spacing:.05em}
+.qimem-cashier .brand small{color:var(--muted)}
+.qimem-cashier .logo{width:46px;height:46px}
+.qimem-cashier .head-title,.qimem-cashier .clock{color:var(--ink)}
+.qimem-cashier .head-title .round-id,.qimem-cashier .head-title .stake-id{background:var(--ivory);border-color:var(--line)}
+.qimem-cashier .head-title small{color:var(--muted)}
+.qimem-cashier .head-title b,.qimem-cashier .round-tag{color:var(--gold-deep)}
+.qimem-cashier .state-chip{background:#f3eadb;border-color:var(--line);color:var(--ink)}
+.qimem-cashier .dot{background:var(--gold)}
+.qimem-cashier .panel{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+.qimem-cashier .sale-stat{background:#f6edde;border-color:#e0cba6}
+.qimem-cashier .sale-stat strong,.qimem-cashier .selected-detail strong,.qimem-cashier .total strong{color:var(--ink)}
+.qimem-cashier .prize-stat{background:linear-gradient(130deg,#f5e6c7,#e7c993);border-color:#bb9150}
+.qimem-cashier .prize-stat strong{color:#3b2513}
+.qimem-cashier .legend,.qimem-cashier .range-text,.qimem-cashier .page-info,.qimem-cashier .selected-numbers,.qimem-cashier .sale-message{color:var(--muted)}
+.qimem-cashier .swatch{background:#fffaf0;border-color:#beaa8c}
+.qimem-cashier .swatch.chosen{background:#d8b16a;border-color:#9a733a}
+.qimem-cashier .swatch.sold{background:#345c4e;border-color:#345c4e}
+.qimem-cashier .card-grid{background:#eee2d0;border-color:#d7bf98;scrollbar-color:#b2905c #f0e5d2}
+.qimem-cashier .card-number{background:linear-gradient(155deg,#fffdf8,#f3e9d8);color:#493221;border-color:#cdb48d;box-shadow:0 1px 0 #fff}
+.qimem-cashier .card-number:hover:not(:disabled){border-color:#805b32;background:#f1dfbc}
+.qimem-cashier .card-number.chosen{background:linear-gradient(145deg,#f1ddb1,#c99a4e);border-color:#936830;color:#2b1d0d;box-shadow:inset 0 0 0 1px #9d773f}
+.qimem-cashier .card-number.sold{background:#345c4e;border-color:#294d40;color:#fff;opacity:1}
+.qimem-cashier .checkout,.qimem-cashier .group{border-color:#e1d2b7}
+.qimem-cashier .sale-message.success{color:#276148}
+.qimem-cashier .sale-message.error,.qimem-cashier .pattern-error{color:#a02e28}
+.qimem-cashier .display{background:linear-gradient(125deg,#503422,#281a13);border-color:#9a773f;box-shadow:inset 0 1px 0 #fff2}
+.qimem-cashier .display small,.qimem-cashier .display .big{color:#f9e8bc}
+.qimem-cashier .call-progress{color:#f0dbad}
+.qimem-cashier input,.qimem-cashier select{background:#fffdf8;color:var(--ink);border-color:#ccb18b}
+.qimem-cashier input:focus,.qimem-cashier select:focus{border-color:#805b32}
+.qimem-cashier .secondary,.qimem-cashier .mode-switch .btn,.qimem-cashier .winning-mode,.qimem-cashier .pattern{background:#f3e9d9;border-color:#ccb48f;color:#493222}
+.qimem-cashier .primary,.qimem-cashier .winning-mode.active,.qimem-cashier .mode-switch .btn.active,.qimem-cashier .pattern.active,.qimem-cashier .report-switch .active{background:linear-gradient(135deg,#f2dbab,#c39951);border-color:#a57c3b;color:#302012}
+.qimem-cashier .danger{background:#f7e2dd;border-color:#cc8a80;color:#8d2c29}
+.qimem-cashier .pattern small{color:var(--muted)}
+.qimem-cashier .btn:disabled{opacity:.48}
+.qimem-cashier .called-board .letter{color:#805b32}
+.qimem-cashier .called-board .call-cell{background:#f4eadb;border-color:#d7c1a0;color:#6e553e}
+.qimem-cashier .called-board .call-cell.called{background:#dbba79;border-color:#9f7336;color:#231609}
+.qimem-cashier .called-board .call-cell.current{background:#8c5927;border-color:#6f421a;color:white;outline:1px solid #f1c97e}
+.qimem-cashier .finance-info div,.qimem-cashier .report-summary>div,.qimem-cashier .verify-result{background:#f7eddd;border-color:#dcc6a3;color:var(--ink)}
+.qimem-cashier .finance-info b,.qimem-cashier .report-summary strong,.qimem-cashier .dialog-head h2{color:#805b32}
+.qimem-cashier .pattern-dialog{background:#fffbf3;border-color:#c2a16e;color:var(--ink)}
+.qimem-cashier .pattern-dialog::backdrop{background:#25170f99}
+.qimem-cashier .dialog-hint{color:var(--muted)}
+.qimem-cashier .footer{background:#3d281c;border-color:#b48a46;color:#f2e2c8}
+.qimem-cashier .btn:focus-visible,.qimem-cashier .card-number:focus-visible,.qimem-cashier .pattern:focus-visible{outline:2px solid #805b32}
+html:has(.qimem-tv){background:var(--paper)}
+.qimem-tv .panel{background:var(--surface);border-color:#cfb48b;box-shadow:var(--shadow)}
+.qimem-tv .brand{background:#fffaf1}
+.qimem-tv .brand h1{color:var(--ink);letter-spacing:0}
+.qimem-tv .brand small{color:var(--gold-deep)}
+.qimem-tv .metric{background:linear-gradient(160deg,#fffcf5,#f2e6d2);border-color:#d0b48c;box-shadow:0 2px 11px #3923170b}
+.qimem-tv .metric small{color:#735940}
+.qimem-tv .metric strong{color:var(--ink)}
+.qimem-tv .metric.prize{background:linear-gradient(145deg,#503421,#2d1e14);border-color:#b48a46;box-shadow:0 3px 12px #805b3224}
+.qimem-tv .metric.prize small,.qimem-tv .metric.prize strong{color:#f9e6b6}
+.qimem-tv .metric.bonus strong,.qimem-tv .metric.jackpot strong{color:#805b32}
+.qimem-tv .fullscreen,.qimem-tv .sound-button{background:#fffaf1;border-color:#c8aa7b;color:#503625}
+.qimem-tv .sound-button[aria-pressed="true"]{color:#276148;border-color:#4c8f6f}
+.qimem-tv .board-head h2,.qimem-tv .draw-title h2{color:#322019}
+.qimem-tv .board-head h2 small,.qimem-tv .draw-title h2 small{color:#756451}
+.qimem-tv .count-chip{background:#f3e3c5;border-color:#bd9861;color:#603e20}
+.qimem-tv .pattern-strip{background:#f5ecdd;border-color:#d8bd93}
+.qimem-tv .pattern-label,.qimem-tv .pattern-mode{color:#68513a}
+.qimem-tv .pattern-name{background:#fffaf0;border-color:#c9a879;color:#51361d}
+.qimem-tv .column-heading{border-color:#a37b48;color:#fff9ee;text-shadow:0 1px 2px #0003;box-shadow:0 2px 5px #39231718}
+.qimem-tv .column-heading.b{background:linear-gradient(145deg,#5a3927,#3a241a)}
+.qimem-tv .column-heading.i{background:linear-gradient(145deg,#936b3b,#6d482a)}
+.qimem-tv .column-heading.n{background:linear-gradient(145deg,#a17a40,#805b32)}
+.qimem-tv .column-heading.g{background:linear-gradient(145deg,#7b5035,#593522)}
+.qimem-tv .column-heading.o{background:linear-gradient(145deg,#4a372d,#2d211b)}
+.qimem-tv .number-column{background:#e9dac1;border-color:#d6b98a}
+.qimem-tv .board-number{background:linear-gradient(160deg,#fffdf8,#f6eddf);border-color:#cbb28b;color:#4b3525;box-shadow:0 1px 2px #3923170a}
+.qimem-tv .board-number.called{background:linear-gradient(160deg,#f4deac,#c4994e);border-color:#9d7436;color:#2f1e0d;box-shadow:inset 0 0 0 1px #a37b48}
+.qimem-tv .board-number.current{background:#805021;color:#fff7e3;border-color:#f5d697;outline:2px solid #f5d697;outline-offset:-3px;box-shadow:0 0 12px #c2924977}
+.qimem-tv .recent-strip{border-color:#ddc8a6}
+.qimem-tv .recent-label{color:#6e533b}
+.qimem-tv .recent-ball{background:#f2e6d3;border-color:#c5a77b;color:#493222}
+.qimem-tv .recent-ball.empty{color:#756451}
+.qimem-tv .recent-ball.latest{background:#e3c58d;border-color:#a88143;color:#322019}
+.qimem-tv .live-pill{background:#f7eddb;border-color:#c3a777;color:#6a4b2a}
+.qimem-tv .live-pill i{background:#b48a46}
+.qimem-tv .live-pill[data-state="running"]{color:#276148;border-color:#4c8f6f}
+.qimem-tv .live-pill[data-state="running"] i{background:#2b8a56;box-shadow:0 0 6px #2b8a5660}
+.qimem-tv .live-pill[data-state="waiting"]{background:#fce8e2;color:#942c27;border-color:#d8a196}
+.qimem-tv .live-pill[data-state="waiting"] i{background:#b83d34}
+.qimem-tv .live-pill[data-state="finished"] i{background:#805b32}
+.qimem-tv .machine-stage{border-color:#b48a46;box-shadow:inset 0 0 30px #20130c80;background:radial-gradient(ellipse at 50% 48%,#8d6338,#432a1c 47%,#261811 85%)}
+.qimem-tv .machine-stage::before{background:repeating-linear-gradient(90deg,#ead3a50a 0,#ead3a50a 1px,transparent 1px,transparent 28px)}
+.qimem-tv .digital-machine{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--studio-tone) 16%,#785330) 0,#482b1c 48%,#21130e 87%)}
+.qimem-tv .kimem-shuffle-label{background:#302016eb;border-color:#c19b5c;color:#f5e0b6}
+.qimem-tv .current-block{background:linear-gradient(145deg,#523522,#2d1b12);border-color:#b48a46}
+.qimem-tv .current-label{color:#d8be8f}
+.qimem-tv .current-label strong,.qimem-tv .current-ball{color:#fff1cf}
+.qimem-tv .message,.qimem-tv .footer,.qimem-tv .footer .connection{color:var(--muted)}
+.qimem-tv .footer b{color:#805b32}
+@media(max-height:760px) and (min-width:1000px){.qimem-cashier .logo{width:40px;height:40px}}
+@media(max-width:850px){.qimem-cashier .logo{width:42px;height:42px}}
