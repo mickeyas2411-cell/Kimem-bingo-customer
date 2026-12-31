@@ -178,3 +178,64 @@ html:has(.qimem-tv){background:var(--paper)}
 .qimem-tv .recent-ball{box-shadow:inset 0 1px 0 #fff9}
 @media(max-width:850px){.qimem-cashier .brand b{font-size:15px}.qimem-tv .topbar{border-radius:14px}}
 @media(max-height:650px) and (min-width:850px){.qimem-tv .topbar{padding:4px;border-radius:12px}}
+
+/* Dynamic TV display: two real cashier-state views, one shared brand. */
+.qimem-tv .tv-lobby{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(10px,1.1vw,20px);min-height:0;
+}
+.qimem-tv .lobby-hero,.qimem-tv .lobby-tickets{display:flex;flex-direction:column;min-height:0;padding:clamp(14px,1.5vw,28px);gap:clamp(10px,1.1vw,20px);overflow:hidden}
+.qimem-tv .lobby-hero{
+ position:relative;isolation:isolate;align-items:stretch;background:radial-gradient(ellipse at 50% 48%,#956a39 0,#654327 37%,#38241a 65%,#24170f 100%);border-color:#bf9354;color:#fff4d8;
+}
+.qimem-tv .lobby-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 14% 18%,#e7c99055 0 2px,transparent 3px),radial-gradient(circle at 84% 17%,#f4d69e90 0 2px,transparent 3px),radial-gradient(circle at 77% 76%,#d2a55b70 0 3px,transparent 4px),radial-gradient(circle at 12% 78%,#eed39b55 0 2px,transparent 3px);background-size:100% 100%}
+.qimem-tv .lobby-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f1d6a8;font-size:clamp(10px,.9vw,15px);font-weight:800;letter-spacing:.12em}
+.qimem-tv .lobby-orbit{position:relative;width:min(87%,52vh);aspect-ratio:1;max-height:100%;min-height:0;margin:auto;display:grid;place-items:center;border-radius:50%;border:2px solid #c69b58;box-shadow:0 0 0 10px #f4d49d16,0 0 0 24px #c29a5b15,inset 0 0 40px #25160f40,0 0 50px #e4b46e35}
+.qimem-tv .lobby-orbit::after{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid #f0c882;border-top-color:#fff3d0;border-right-color:#e5c28533;pointer-events:none}
+.qimem-tv .orbit-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,.7vw,12px);padding:12px;max-width:95%;text-align:center}
+.qimem-tv .orbit-badge{color:#f8dc9e;font-size:clamp(25px,3vw,52px);line-height:1}
+.qimem-tv .orbit-title{font-size:clamp(16px,2vw,34px);color:#f8e5bd;font-weight:850}
+.qimem-tv .orbit-value{font-size:clamp(30px,5vw,86px);line-height:1;color:#fff9e9;font-weight:950;letter-spacing:.015em;overflow-wrap:anywhere;text-shadow:0 5px 15px #21120890;font-variant-numeric:tabular-nums}
+.qimem-tv .orbit-caption{font-size:clamp(10px,1.05vw,20px);letter-spacing:.18em;color:#f0d6aa;font-weight:800}
+.qimem-tv .lobby-prompt{margin-top:auto;text-align:center;padding:clamp(8px,1vw,18px);border:1px solid #c7a06a80;background:#ffffff0b;border-radius:13px}
+.qimem-tv .lobby-prompt strong{display:block;font-size:clamp(13px,1.35vw,23px);color:#fff3d4;line-height:1.45}
+.qimem-tv .lobby-prompt small{display:block;color:#e9cf9d;font-size:clamp(10px,.95vw,16px);margin-top:3px}
+.qimem-tv .tickets-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qimem-tv .tickets-head h2{margin:0;color:#322019;font-size:clamp(17px,2vw,35px);line-height:1.15;font-weight:950}
+.qimem-tv .tickets-head small{display:block;color:#805b32;font-weight:800;font-size:clamp(10px,.9vw,15px);letter-spacing:.09em;margin-top:4px}
+.qimem-tv .lobby-prize{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(130deg,#49301f,#2c1a10);border:1px solid #b48a46;border-radius:13px;padding:clamp(12px,1.1vw,20px);color:#e8cda1;font-weight:800;font-size:clamp(12px,1vw,17px)}
+.qimem-tv .lobby-prize strong{color:#ffe5a9;font-size:clamp(22px,2.6vw,45px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qimem-tv .lobby-prize strong small{font-size:.4em;letter-spacing:0;display:inline}
+.qimem-tv .registered-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(5px,.75vw,12px);align-content:stretch}
+.qimem-tv .registered-card{display:flex;align-items:center;justify-content:center;gap:clamp(4px,.45vw,10px);background:linear-gradient(140deg,#fffaf0,#f1e1c2);border:1px solid #c7a46a;border-radius:12px;min-width:0;padding:5px;color:#322019;box-shadow:inset 0 1px 0 #fff}
+.qimem-tv .registered-card strong{font-size:clamp(14px,2vw,34px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.qimem-tv .registered-check{background:#34634c;color:#fff;border-radius:50%;display:grid;place-items:center;width:clamp(14px,1.55vw,24px);height:clamp(14px,1.55vw,24px);font-size:clamp(9px,.9vw,15px);flex:none}
+.qimem-tv .registered-empty{grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;text-align:center;font-size:clamp(15px,1.7vw,28px);color:#756451;border:1px dashed #c7a879;border-radius:14px;background:#faf4e7;padding:18px;margin:0}
+.qimem-tv .tickets-foot{display:flex;justify-content:space-between;align-items:center;color:#805b32;font-size:clamp(10px,.95vw,15px);font-weight:800;letter-spacing:.03em;border-top:1px solid #dec6a0;padding-top:clamp(6px,.7vw,12px)}
+.qimem-tv .tv-live{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(8px,.9vw,15px)}
+.qimem-tv .tv-live .board-panel{gap:clamp(6px,.7vw,11px)}
+.qimem-tv .tv-live .number-board{grid-template-columns:clamp(40px,5.2vw,88px) minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(4px,.65vw,10px)}
+.qimem-tv .tv-live .column-heading{height:auto;min-height:0;border-radius:9px;font-size:clamp(20px,3vw,51px)}
+.qimem-tv .tv-live .column-heading:nth-child(1),.qimem-tv .tv-live .number-column:nth-child(6){grid-row:1}
+.qimem-tv .tv-live .column-heading:nth-child(2),.qimem-tv .tv-live .number-column:nth-child(7){grid-row:2}
+.qimem-tv .tv-live .column-heading:nth-child(3),.qimem-tv .tv-live .number-column:nth-child(8){grid-row:3}
+.qimem-tv .tv-live .column-heading:nth-child(4),.qimem-tv .tv-live .number-column:nth-child(9){grid-row:4}
+.qimem-tv .tv-live .column-heading:nth-child(5),.qimem-tv .tv-live .number-column:nth-child(10){grid-row:5}
+.qimem-tv .tv-live .column-heading{grid-column:1}
+.qimem-tv .tv-live .number-column{grid-column:2;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:2px;gap:clamp(3px,.5vw,8px);border:0;background:transparent}
+.qimem-tv .tv-live .board-number{font-size:clamp(16px,2.4vw,43px)}
+.qimem-tv .tv-live .draw-panel{display:grid;grid-template-columns:minmax(155px,1fr) minmax(0,1.25fr) minmax(0,1.5fr);grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(7px,.8vw,13px)}
+.qimem-tv .tv-live .draw-title{grid-column:1/-1;grid-row:1}
+.qimem-tv .tv-live .machine-stage{grid-column:1;grid-row:2;min-height:0}
+.qimem-tv .tv-live .current-block{grid-column:2;grid-row:2;flex-direction:column;justify-content:center;gap:7px;text-align:center}
+.qimem-tv .tv-live .current-ball .number,.qimem-tv .tv-live .current-ball .letter{font-size:clamp(28px,4.6vw,80px)}
+.qimem-tv .tv-live .recent-strip{grid-column:3;grid-row:2;align-items:stretch;flex-direction:column;justify-content:center;gap:12px;border:1px solid #d2bb98;border-radius:13px;padding:clamp(10px,1vw,18px);background:#f7eddb}
+.qimem-tv .tv-live .recent-list{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.qimem-tv .tv-live .recent-ball{min-height:clamp(32px,3.1vw,55px)}
+.qimem-tv .tv-live .message{grid-column:1/-1;grid-row:3}
+@media(max-width:800px) and (orientation:portrait){
+ .qimem-tv .tv-lobby{display:flex;flex-direction:column}.qimem-tv .lobby-orbit{width:min(70vw,310px);margin:12px auto}.qimem-tv .registered-grid{min-height:270px}
+ .qimem-tv .tv-live{display:flex;flex-direction:column}.qimem-tv .tv-live .number-board{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);min-height:275px}
+ .qimem-tv .tv-live .column-heading{grid-row:1!important;grid-column:auto;height:36px}.qimem-tv .tv-live .number-column{grid-row:2!important;grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+ .qimem-tv .tv-live .board-number{font-size:14px}.qimem-tv .tv-live .draw-panel{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 150px auto auto;order:-1}
+ .qimem-tv .tv-live .recent-strip{grid-column:1/-1;grid-row:3}.qimem-tv .tv-live .message{grid-row:4}
+}
