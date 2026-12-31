@@ -239,3 +239,40 @@ html:has(.qimem-tv){background:var(--paper)}
  .qimem-tv .tv-live .board-number{font-size:14px}.qimem-tv .tv-live .draw-panel{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 150px auto auto;order:-1}
  .qimem-tv .tv-live .recent-strip{grid-column:1/-1;grid-row:3}.qimem-tv .tv-live .message{grid-row:4}
 }
+
+/* Approved QIMEM BET palette: cream and champagne surfaces, coffee ink only.
+   Keep the dynamic display, original animation and controls unchanged. */
+.qimem-cashier,.qimem-tv{background:#faf5ed;color:#322019}
+.qimem-cashier header,.qimem-tv .topbar{background:linear-gradient(110deg,#fffaf2,#f4e9d5);border-color:#d2bb98;box-shadow:0 3px 12px #3923170d}
+.qimem-cashier .brand b,.qimem-tv .brand h1,.qimem-cashier .clock{color:#322019}
+.qimem-cashier .brand small,.qimem-cashier .clock small,.qimem-tv .brand small{color:#756451}
+.qimem-cashier .head-title .round-id,.qimem-cashier .head-title .stake-id{background:#f5eddf;border-color:#d2bb98;color:#322019}
+.qimem-cashier .head-title small,.qimem-cashier .head-title b{color:#805b32}
+.qimem-cashier header .secondary,.qimem-cashier header .state-chip{background:#f6eddd;border-color:#d2bb98;color:#322019}
+.qimem-cashier .display{background:linear-gradient(135deg,#fffaf2,#e8d9bb);border-color:#d2bb98;border-left:3px solid #b48a46}
+.qimem-cashier .display small,.qimem-cashier .display .big,.qimem-cashier .call-progress{color:#322019}
+.qimem-cashier .footer{background:#f5eddf;color:#756451;border-color:#d2bb98}
+.qimem-tv .brand.panel{background:#fffaf2;border-color:#d2bb98}
+.qimem-tv .metric{background:linear-gradient(140deg,#fffaf2,#f2e6d0);border-color:#d2bb98}
+.qimem-tv .metric.prize{background:linear-gradient(135deg,#f4e5c8,#dfc49a);border-color:#b8945a}
+.qimem-tv .fullscreen,.qimem-tv .sound-button{background:#fffaf2;border-color:#d2bb98;color:#805b32}
+.qimem-tv .sound-button[aria-pressed="true"]{color:#276148;border-color:#4c8f6f}
+.qimem-tv .lobby-hero{background:radial-gradient(ellipse at 50% 47%,#fffaf0 0,#f4e5c9 48%,#ead9b9 100%);border-color:#d2bb98;color:#322019}
+.qimem-tv .lobby-hero::before{background:radial-gradient(circle at 14% 18%,#b48a4660 0 2px,transparent 3px),radial-gradient(circle at 84% 17%,#b48a4680 0 2px,transparent 3px),radial-gradient(circle at 77% 76%,#d2b07a80 0 3px,transparent 4px),radial-gradient(circle at 12% 78%,#b48a4660 0 2px,transparent 3px)}
+.qimem-tv .lobby-kicker{color:#805b32}
+.qimem-tv .lobby-orbit{border:2px solid #b48a46;background:radial-gradient(ellipse,#fffaf2a0,#f7e8cf44);box-shadow:0 0 0 10px #d7b98227,0 0 0 24px #d7b98219,inset 0 0 40px #d2b88e30,0 8px 35px #a47b3628}
+.qimem-tv .lobby-orbit::after{border-color:#c5a164;border-top-color:#9c7740;border-right-color:#d9bb85}
+.qimem-tv .orbit-badge,.qimem-tv .orbit-title,.qimem-tv .orbit-caption{color:#805b32}
+.qimem-tv .orbit-value{color:#322019;text-shadow:0 2px 0 #fff8}
+.qimem-tv .lobby-prompt{background:#fffaf2c9;border-color:#d2bb98}
+.qimem-tv .lobby-prompt strong{color:#322019}
+.qimem-tv .lobby-prompt small{color:#756451}
+.qimem-tv .lobby-prize{background:linear-gradient(125deg,#f8ecd6,#ddc298);color:#805b32;border-color:#c8a875}
+.qimem-tv .lobby-prize strong{color:#322019}
+.qimem-tv .column-heading{background:linear-gradient(155deg,#e8d2ad,#cbb17b)!important;border-color:#b48a46;color:#322019;text-shadow:none;box-shadow:inset 0 1px 0 #fff8}
+.qimem-tv .machine-stage,.qimem-tv .digital-machine{background:radial-gradient(ellipse at 50% 42%,#fffaf0,#ead8b6 60%,#d8bb8a);border-color:#d2bb98;box-shadow:inset 0 0 28px #b48a461f}
+.qimem-tv .machine-stage::before{background:radial-gradient(circle at 50% 50%,transparent 39.7%,#b48a4630 40%,transparent 40.5%,transparent 44.7%,#b48a4614 45%,transparent 45.5%);mask-image:none}
+.qimem-tv .current-block{background:linear-gradient(135deg,#fffaf2,#e8d5b2);border-color:#d2bb98;border-left:3px solid #b48a46}
+.qimem-tv .current-label,.qimem-tv .current-label strong,.qimem-tv .current-ball{color:#322019}
+.qimem-tv .board-number.current{background:linear-gradient(145deg,#fff0c6,#d4aa63);color:#322019;border-color:#98713b;outline:2px solid #98713b}
+.qimem-tv .kimem-shuffle-label{background:#fffaf2;color:#805b32;border-color:#c7a46a}
