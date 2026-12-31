@@ -114,3 +114,67 @@ html:has(.qimem-tv){background:var(--paper)}
 .qimem-tv .footer b{color:#805b32}
 @media(max-height:760px) and (min-width:1000px){.qimem-cashier .logo{width:40px;height:40px}}
 @media(max-width:850px){.qimem-cashier .logo{width:42px;height:42px}}
+
+/* Signature QIMEM finish: subtly brushed gold, espresso header, crisp legibility.
+   This layer deliberately preserves the original layout, controls and draw. */
+.qimem-cashier,.qimem-tv {
+  background:radial-gradient(ellipse at 94% 0,#ead6b2 0,transparent 38%),linear-gradient(135deg,#f8f0e3,#fff9ef 55%,#f1e4ce);
+}
+.qimem-cashier header{
+  background:linear-gradient(105deg,#2d1c13,#4a2e1e 60%,#2b1b12);
+  border-bottom:2px solid #bd985c;box-shadow:0 5px 18px #39231726;
+}
+.qimem-cashier .brand b{color:#fff4d9;letter-spacing:.09em;font-size:17px}
+.qimem-cashier .brand small,.qimem-cashier .clock small{color:#e0c9a6}
+.qimem-cashier .clock{color:#fff4dc}
+.qimem-cashier .logo{border-color:#caa16a;box-shadow:0 0 0 2px #e9cc9420}
+.qimem-cashier .head-title .round-id,.qimem-cashier .head-title .stake-id{
+  background:#ffffff0c;border-color:#b88b4b;color:#f7e1b8;
+}
+.qimem-cashier .head-title small,.qimem-cashier .head-title b{color:#f4deb6}
+.qimem-cashier header .secondary,.qimem-cashier header .state-chip{
+  background:linear-gradient(145deg,#f8e7c6,#cfa66b);border-color:#ddbd87;color:#382216;
+}
+.qimem-cashier .panel{border-color:#d4bd98;border-radius:16px;box-shadow:0 10px 24px #4e311b12}
+.qimem-cashier .panel h2,.qimem-cashier .panel-head h1{font-weight:850;letter-spacing:.015em}
+.qimem-cashier .sale-stat{background:#faf5eb;border-color:#e2cfad;border-bottom:2px solid #c9a46c}
+.qimem-cashier .prize-stat{background:linear-gradient(125deg,#f9e9c6,#dfb978);border-color:#b88b4a}
+.qimem-cashier .card-grid{background:#ebdcc3;border-color:#cdb48b}
+.qimem-cashier .card-number{background:linear-gradient(165deg,#fffdf8 12%,#f1e5d1);font-weight:850;box-shadow:inset 0 1px 0 #fff,0 1px 3px #4b311510}
+.qimem-cashier .card-number.chosen{background:linear-gradient(145deg,#ffe7b6,#c59647);border-color:#805b32;box-shadow:inset 0 0 0 1px #805b32}
+.qimem-cashier .card-number.sold{background:#345c4e;color:#fff}
+.qimem-cashier .display{background:linear-gradient(115deg,#583a24,#28170e);border:1px solid #b48a46;border-left:4px solid #d9b676}
+.qimem-cashier .primary,.qimem-cashier .winning-mode.active,.qimem-cashier .mode-switch .btn.active{
+  background:linear-gradient(140deg,#f9e3b5 0,#e2bf80 44%,#c7984b 100%);box-shadow:inset 0 1px 0 #fff9,0 1px 3px #805b3220;
+}
+.qimem-cashier .primary:not(:disabled):hover,.qimem-cashier .winning-mode:not(:disabled):hover{border-color:#805b32}
+.qimem-cashier .footer{background:#2b1c14;color:#e8ceb0;border-top:1px solid #b48a46}
+.qimem-tv .topbar{background:linear-gradient(115deg,#2b1a12,#4f3320 60%,#2d1d14);border:1px solid #b18a51;border-radius:20px;padding:clamp(5px,.45vw,9px);box-shadow:0 5px 18px #39231728}
+.qimem-tv .brand.panel{background:transparent;border-color:#b58b4e;box-shadow:none}
+.qimem-tv .brand h1{color:#fff3d5;font-weight:950}
+.qimem-tv .brand small{color:#e7cca1}
+.qimem-tv .mark{border-color:#ddba82;box-shadow:0 0 0 2px #f3d19d20}
+.qimem-tv .metric{background:linear-gradient(155deg,#fffaf0,#f1e1c8);border-color:#c8a66e;box-shadow:inset 0 1px 0 #fff9}
+.qimem-tv .metric.prize{background:linear-gradient(140deg,#f6dcab,#c89b50);border-color:#e5c68f}
+.qimem-tv .metric.prize small,.qimem-tv .metric.prize strong{color:#2f1b0f}
+.qimem-tv .fullscreen,.qimem-tv .sound-button{background:#ffffff09;border-color:#c29d64;color:#fff0d1}
+.qimem-tv .sound-button[aria-pressed="true"]{color:#a7e4ba;border-color:#81ba91}
+.qimem-tv .board-panel,.qimem-tv .draw-panel{border-color:#d0b78d;box-shadow:0 10px 26px #4e311b12}
+.qimem-tv .board-head h2,.qimem-tv .draw-title h2{font-weight:950}
+.qimem-tv .count-chip{background:linear-gradient(155deg,#fbebcc,#e0bd80);border-color:#b18546}
+.qimem-tv .pattern-strip{background:#f6ebd9;border-color:#e0c9a5}
+.qimem-tv .column-heading{box-shadow:inset 0 1px 0 #ffffff30,0 2px 5px #39231718;border-bottom:2px solid #c39c62}
+.qimem-tv .number-column{background:#e9d7b8;border-color:#cab18b}
+.qimem-tv .board-number{background:linear-gradient(155deg,#fffcf4,#f2e6d2);color:#392519;border-color:#c6aa80;font-weight:900;box-shadow:inset 0 1px 0 #fff}
+.qimem-tv .board-number.called{background:linear-gradient(145deg,#ffe8b3,#cd9845);border-color:#a77a3b;color:#322019;box-shadow:inset 0 0 0 1px #9d7436}
+.qimem-tv .board-number.current{background:linear-gradient(145deg,#9a6330,#57351c);color:#fff7e3;border-color:#f5d697;outline:2px solid #f5d697}
+.qimem-tv .machine-stage{border:1px solid #b48a46;box-shadow:inset 0 0 25px #10080499,0 3px 9px #4a2c161a}
+.qimem-tv .digital-machine{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--studio-tone) 10%,#9d7139) 0,#4b2e1b 45%,#21120b 88%)}
+.qimem-tv .machine-stage::before{
+  background:radial-gradient(circle at 50% 50%,transparent 39.7%,#e7c98a30 40%,transparent 40.5%,transparent 44.7%,#e7c98a14 45%,transparent 45.5%);
+  mask-image:none;
+}
+.qimem-tv .current-block{background:linear-gradient(125deg,#5a3922,#2b1b13);border-color:#b48a46;border-left:4px solid #d7b36f}
+.qimem-tv .recent-ball{box-shadow:inset 0 1px 0 #fff9}
+@media(max-width:850px){.qimem-cashier .brand b{font-size:15px}.qimem-tv .topbar{border-radius:14px}}
+@media(max-height:650px) and (min-width:850px){.qimem-tv .topbar{padding:4px;border-radius:12px}}
