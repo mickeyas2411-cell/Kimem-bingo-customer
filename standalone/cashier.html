@@ -193,6 +193,7 @@ function renderControls(){
  for(const [id,mode] of [['singlePattern','single'],['multiPattern','multi']]){const b=$(id),active=r.patternMode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=!storageOK||!ready;}
 }
 function syncTV(){
+ if(!storageOK)return;
  const r=model.round,called=r.order.slice(0,r.call);
  if(window.QimemLive)window.QimemLive.publish({current:called.length?called[called.length-1]:null,recent:called.slice(-8),pattern:r.pattern,patternMode:r.patternMode,winningPatterns:r.winningPatterns,patternRule:r.patternRule,roundId:roundRef(r),stake:r.price,prize:distribution().prize,bonus:r.bonus,jackpot:r.jackpot,status:r.status==='running'?'running':r.status==='paused'?'paused':'ready',message:r.call+' / 75'});
 }
@@ -386,4 +387,6 @@ $('downloadReport').onclick=()=>{
 window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{clearTimeout(timer);timer=null;model=readData();refreshAll();}catch(err){storageWarning();refreshAll();}});
 try{model=readData();if(model.round.status==='running'){setRound({status:'paused'});}}catch(e){storageWarning();}
 refreshAll();clock();setInterval(clock,10000);syncTV();
+// Only a healthy open cashier can renew the display connection.
+setInterval(syncTV,5000);
 </script></body></html>
