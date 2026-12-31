@@ -98,6 +98,16 @@ for(let row=0;row<5;row++){
 }
 const recentNodes=Array.from({length:6},()=>{const el=document.createElement('span');el.className='recent-ball empty';el.textContent='—';$('recent').append(el);return el});
 let lastRound=null,lastCount=0,played=[],lastCurrent=null;
+const CONNECTION_TIMEOUT=30000;
+let lastCashierUpdate=0;
+function checkConnection(){
+ if(!lastCashierUpdate||Date.now()-lastCashierUpdate>CONNECTION_TIMEOUT){
+  $('status').dataset.state='waiting';
+  $('statusText').textContent='DISCONNECTED';
+  $('message').textContent='የካሸር ግንኙነት ተቋርጧል';
+  $('connection').textContent='Cashier disconnected · No live connection';
+ }
+}
 function readLinkedRound(data,count){
  try{
   const root=JSON.parse(localStorage.getItem('qimem-cashier-dashboard-v1')||'null'),r=root?.round;
@@ -121,7 +131,9 @@ function mergePlayed(data,linked,count,round){
  lastRound=round;lastCount=count??played.length;
 }
 function renderState(data){
- if(!data||typeof data!=='object')return;
+ if(!data||typeof data!=='object'||!Number.isFinite(data.updatedAt)||data.updatedAt> Date.now()+5000||data.updatedAt<lastCashierUpdate)return;
+ if(Date.now()-data.updatedAt>CONNECTION_TIMEOUT){checkConnection();return;}
+ lastCashierUpdate=data.updatedAt;
  const parsed=typeof data.message==='string'?data.message.match(/^(\d+)\s*\/\s*75$/):null,count=parsed?Math.min(75,Number(parsed[1])):null;
  const linked=readLinkedRound(data,count),round=String(data.roundId||linked?.roundId||'—');
  mergePlayed(data,linked,count,round);
@@ -323,4 +335,5 @@ function applyDrawState(round,count,current,status){
 }
 initMachine();
 if(window.QimemLive)window.QimemLive.subscribe(renderState);
+setInterval(checkConnection,1000);
 </script></body></html>
