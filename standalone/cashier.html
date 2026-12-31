@@ -195,7 +195,7 @@ function renderControls(){
 function syncTV(){
  if(!storageOK)return;
  const r=model.round,called=r.order.slice(0,r.call);
- if(window.QimemLive)window.QimemLive.publish({current:called.length?called[called.length-1]:null,recent:called.slice(-8),pattern:r.pattern,patternMode:r.patternMode,winningPatterns:r.winningPatterns,patternRule:r.patternRule,roundId:roundRef(r),stake:r.price,prize:distribution().prize,bonus:r.bonus,jackpot:r.jackpot,status:r.status==='running'?'running':r.status==='paused'?'paused':'ready',message:r.call+' / 75'});
+ if(window.QimemLive)window.QimemLive.publish({current:called.length?called[called.length-1]:null,recent:called.slice(-8),pattern:r.pattern,patternMode:r.patternMode,winningPatterns:r.winningPatterns,patternRule:r.patternRule,roundId:roundRef(r),stake:r.price,prize:distribution().prize,bonus:r.bonus,jackpot:r.jackpot,status:r.status==='running'?'running':r.status==='paused'?'paused':'ready',message:r.call+' / 75',registeredCards:[...new Set([...roundLegacy(),...roundSales().map(x=>x.card)])].filter(isCard).sort((a,b)=>a-b)});
 }
 function refreshAll(){refreshSold();updateGrid();renderSales();renderControls();}
 function clock(){const now=Date.now();$('clockTime').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('clockDate').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:ZONE,day:'numeric',month:'short',year:'numeric'}).format(now);}

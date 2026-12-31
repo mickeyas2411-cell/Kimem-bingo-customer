@@ -55,8 +55,8 @@ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);gap:cl
 .kimem-shuffle-label{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:1;background:#07192ee8;border:1px solid #6b96bd;color:#d0eaff;font-size:clamp(10px,1vw,17px);font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
 .current-block{min-height:0;flex-shrink:0;justify-content:space-between;padding:clamp(8px,1vw,18px) clamp(10px,1.3vw,24px);background:linear-gradient(140deg,#172d4a,#091a32);border-color:#466187}.current-ball{width:auto;aspect-ratio:auto;flex-direction:row;gap:.25em;border:0;border-radius:0;background:none;color:#ffdfa0;box-shadow:none;line-height:1}.current-ball::before{display:none}.current-ball .letter,.current-ball .number{font-size:clamp(21px,3vw,51px);letter-spacing:0;line-height:1.1}.current-label strong{font-size:clamp(14px,1.35vw,22px)}
 @media(max-width:800px) and (orientation:portrait){.tv-actions{order:2}.current-block{min-height:0}}
-</style><link rel="stylesheet" href="./qimem-theme.css?v=gold-2"></head>
-<body class="qimem-tv">
+</style><link rel="stylesheet" href="./qimem-theme.css?v=gold-3"></head>
+<body class="qimem-tv" data-view="lobby">
 <header class="topbar">
 <div class="brand panel"><div class="mark qimem-mascot" aria-hidden="true"></div><div><h1>ቅመም ቢንጎ</h1><small>QIMEM BINGO</small></div></div>
 <div class="metrics">
@@ -68,17 +68,31 @@ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);gap:cl
 </div>
 <div class="tv-actions"><button class="sound-button" id="soundBtn" aria-pressed="false" title="Enable original QIMEM audio">SOUND OFF</button><button class="fullscreen" id="fullBtn" aria-label="Full Screen" title="Full Screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </header>
-<main>
+<section class="tv-lobby" id="lobbyView" aria-label="Waiting for next round">
+ <section class="panel lobby-hero">
+  <div class="lobby-kicker"><span class="live-pill" id="lobbyStatus" data-state="waiting"><i></i><span id="lobbyStatusText">WAITING</span></span><span>QIMEM TV BINGO</span></div>
+  <div class="lobby-orbit" aria-hidden="true"><div class="orbit-inner"><span class="orbit-badge">✦</span><div class="orbit-title">የሚቀጥለው ዙር</div><div class="orbit-value" id="lobbyRound">—</div><span class="orbit-caption">NEXT ROUND</span></div></div>
+  <div class="lobby-prompt"><strong id="lobbyMessage">ከካሸር ጋር እስኪገናኝ በመጠባበቅ ላይ</strong><small>Waiting for the cashier to start the round</small></div>
+ </section>
+ <section class="panel lobby-tickets">
+  <div class="tickets-head"><div><h2>የተመዘገቡ ካርዶች</h2><small>REGISTERED CARDS</small></div><div class="count-chip" id="lobbyCount">—</div></div>
+  <div class="lobby-prize"><span>ደራሽ · CURRENT PRIZE</span><strong><span id="lobbyPrize">—</span> <small>ETB</small></strong></div>
+  <div id="registeredGrid" class="registered-grid" aria-label="Registered card numbers"><p class="registered-empty">የካሸር ግንኙነት በመጠባበቅ ላይ</p></div>
+  <div class="tickets-foot"><span id="registeredSummary">Waiting for registered cards</span><span id="registeredPage">—</span></div>
+ </section>
+</section>
+<main class="tv-live" id="liveView" hidden>
 <section class="panel board-panel" aria-label="Called number board">
 <div class="board-head"><h2>የተጠሩ ቁጥሮች<small>CALLED NUMBERS</small></h2><div class="count-chip" id="callCount">0 / 75</div></div>
 <div class="pattern-strip"><div class="pattern-label">የማሸነፊያ ቅርጽ</div><div class="pattern-list" id="patterns"><span class="pattern-name">—</span></div><div class="pattern-mode" id="patternMode"></div></div>
 <div class="number-board" id="numberBoard"></div>
-<div class="recent-strip"><span class="recent-label">ቅርብ ጥሪዎች · RECENT</span><div class="recent-list" id="recent"></div></div>
+
 </section>
 <aside class="panel draw-panel" aria-label="Lottery draw">
 <div class="draw-title"><h2>ዕጣ ማውጫ<small>BINGO DRAW</small></h2><span class="live-pill" id="status" data-state="waiting"><i></i><span id="statusText">WAITING</span></span></div>
 <div class="machine-stage digital-machine" id="machine"><span id="shuffle-status" class="kimem-shuffle-label" hidden>SHUFFLING</span><div class="ball-shell"><canvas id="kimem-sphere" width="160" height="160" aria-label="Original QIMEM 3D bingo draw ball"></canvas></div></div>
 <div class="current-block"><div class="current-ball" id="currentBall"><span class="letter" id="currentLetter">—</span><span class="number" id="currentNumber">—</span></div><div class="current-label">የአሁኑ ቁጥር<strong>CURRENT CALL</strong></div></div>
+<div class="recent-strip"><span class="recent-label">ቅርብ ጥሪዎች · RECENT</span><div class="recent-list" id="recent"></div></div>
 <div class="message" id="message">ከካሸር ጋር እስኪገናኝ በመጠባበቅ ላይ</div>
 </aside>
 </main>
@@ -98,6 +112,45 @@ for(let row=0;row<5;row++){
 }
 const recentNodes=Array.from({length:6},()=>{const el=document.createElement('span');el.className='recent-ball empty';el.textContent='—';$('recent').append(el);return el});
 let lastRound=null,lastCount=0,played=[],lastCurrent=null;
+const REGISTERED_PAGE_SIZE=24;
+let registeredCards=null,registeredPage=0,registeredKey='',lobbyIdentity=null;
+function showView(state){
+ const lobby=state==='ready'||state==='waiting';
+ document.body.dataset.view=lobby?'lobby':'live';
+ $('lobbyView').hidden=!lobby;$('liveView').hidden=lobby;
+}
+function normalizeCards(values){
+ if(!Array.isArray(values))return null;
+ return [...new Set(values.filter(n=>Number.isSafeInteger(n)&&n>=1&&n<=10000))].sort((a,b)=>a-b);
+}
+function renderRegistered(){
+ const grid=$('registeredGrid');grid.replaceChildren();
+ const known=Array.isArray(registeredCards),count=known?registeredCards.length:0,pages=Math.max(1,Math.ceil(count/REGISTERED_PAGE_SIZE));
+ registeredPage=registeredPage%pages;
+ $('lobbyCount').textContent=known?fmt(count):'—';
+ if(!count){
+  const empty=document.createElement('p');empty.className='registered-empty';
+  empty.textContent=known?'እስካሁን የተመዘገበ ካርድ የለም':'የካርድ መረጃ እስኪመጣ በመጠባበቅ ላይ';grid.append(empty);
+ }else{
+  for(const n of registeredCards.slice(registeredPage*REGISTERED_PAGE_SIZE,(registeredPage+1)*REGISTERED_PAGE_SIZE)){
+   const item=document.createElement('div');item.className='registered-card';
+   const num=document.createElement('strong');num.textContent='#'+String(n).padStart(2,'0');
+   const icon=document.createElement('span');icon.className='registered-check';icon.textContent='✓';icon.setAttribute('aria-label','Registered');item.append(num,icon);grid.append(item);
+  }
+ }
+ $('registeredSummary').textContent=known?(fmt(count)+' REGISTERED CARDS'):'Waiting for registered cards';
+ $('registeredPage').textContent=known&&count?('PAGE '+(registeredPage+1)+' / '+pages):'—';
+}
+function updateLobby(data,linked,round,state){
+ $('lobbyRound').textContent=round;$('lobbyPrize').textContent=money(data.prize);
+ $('lobbyStatus').dataset.state=state;
+ $('lobbyStatusText').textContent=state==='ready'?'READY':'WAITING';
+ $('lobbyMessage').textContent=state==='ready'?'ጨዋታውን ለመጀመር ካሸሩን በመጠባበቅ ላይ':'ከካሸር ጋር እስኪገናኝ በመጠባበቅ ላይ';
+ const cards=normalizeCards(data.registeredCards)??normalizeCards(linked?.registeredCards),key=cards===null?'unknown':cards.join(',');
+ if(lobbyIdentity!==round||key!==registeredKey){lobbyIdentity=round;registeredKey=key;registeredCards=cards;registeredPage=0;renderRegistered();}
+}
+setInterval(()=>{if(document.body.dataset.view==='lobby'&&Array.isArray(registeredCards)&&registeredCards.length>REGISTERED_PAGE_SIZE&&Date.now()-lastCashierUpdate<=CONNECTION_TIMEOUT){registeredPage++;renderRegistered();}},6500);
+
 const CONNECTION_TIMEOUT=30000;
 let lastCashierUpdate=0;
 function checkConnection(){
@@ -106,6 +159,9 @@ function checkConnection(){
   $('statusText').textContent='DISCONNECTED';
   $('message').textContent='የካሸር ግንኙነት ተቋርጧል';
   $('connection').textContent='Cashier disconnected · No live connection';
+  $('lobbyStatus').dataset.state='waiting';$('lobbyStatusText').textContent='DISCONNECTED';
+  $('lobbyMessage').textContent='የካሸር ግንኙነት ተቋርጧል';
+
  }
 }
 function readLinkedRound(data,count){
@@ -117,7 +173,8 @@ function readLinkedRound(data,count){
   if(count!==null&&r.call!==count)return null;
   const called=r.order.slice(0,r.call);if(called.length!==r.call||called.some(n=>!isBall(n))||new Set(called).size!==called.length)return null;
   if(isBall(data.current)&&called[called.length-1]!==data.current)return null;
-  return {called,status:r.status,shopName:r.shopName,roundId:id};
+  const registeredCards=[...(r.id===1&&Array.isArray(root.legacy)?root.legacy:[]),...(Array.isArray(root.sales)?root.sales.filter(x=>x?.roundId===r.id&&!Number.isFinite(x.voidAt)).map(x=>x.card):[])];
+  return {called,status:r.status,shopName:r.shopName,roundId:id,registeredCards};
  }catch(e){return null}
 }
 function mergePlayed(data,linked,count,round){
@@ -155,6 +212,8 @@ function renderState(data){
  $('status').dataset.state=state;$('statusText').textContent=state==='running'?'LIVE':state==='paused'?'PAUSED':state==='finished'?'FINISHED':'READY';
  $('message').textContent=state==='running'?'ጨዋታው በሂደት ላይ ነው':state==='paused'?'ጨዋታው ለጊዜው ቆሟል':state==='finished'?'ዙሩ ተጠናቋል':'ጨዋታው ለመጀመር ዝግጁ ነው';
  $('shopName').textContent=linked?.shopName||'SHOP TV DISPLAY';$('connection').textContent='Cashier connection · Same browser';
+ showView(state);
+ if(state==='ready'||state==='waiting')updateLobby(data,linked,round,state);
  applyDrawState(round,count??played.length,current,state);
 }
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fullBtn').title='Fullscreen unavailable in this browser';}}
